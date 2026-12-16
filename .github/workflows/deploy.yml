@@ -26,6 +26,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # "Descargar videos.exe" (Bájalo): del último Release de Runi4/bajalo, comprobando su SHA-256.
+      # Si sale una versión nueva de Bájalo, volver a publicar con "Run workflow".
+      - run: npm run fetch:bajalo
       - run: npm run check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

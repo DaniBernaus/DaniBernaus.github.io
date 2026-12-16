@@ -61,8 +61,16 @@ PROJECTS.forEach((p) => {
     if (!fs.existsSync(path.join(root, 'public', img.src))) fail(`${p.id}: no existe public/${img.src}`);
   });
   p.links.forEach((l) => {
-    if (!['play', 'live', 'code', 'demo'].includes(l.kind)) fail(`${p.id}: tipo de enlace desconocido "${l.kind}"`);
-    if (l.kind === 'demo') {
+    if (!['play', 'live', 'code', 'demo', 'download'].includes(l.kind)) fail(`${p.id}: tipo de enlace desconocido "${l.kind}"`);
+    if (l.kind === 'download') {
+      // Lo trae npm run fetch:bajalo (no va en el repositorio). Al publicar tiene que estar.
+      if (!l.file) fail(`${p.id}: la descarga necesita "file" (el nombre con el que se guarda)`);
+      const file = path.join(root, 'public', decodeURIComponent(l.url));
+      if (!fs.existsSync(file)) {
+        if (process.env.CI) fail(`${p.id}: no existe public/${decodeURIComponent(l.url)}`);
+        else console.warn(`Aviso: falta public/${decodeURIComponent(l.url)} (npm run fetch:bajalo lo descarga).`);
+      }
+    } else if (l.kind === 'demo') {
       // Las demos van dentro de public/: tiene que existir el archivo.
       if (!fs.existsSync(path.join(root, 'public', l.url))) fail(`${p.id}: no existe public/${l.url}`);
     } else if (!/^https:\/\//.test(l.url)) fail(`${p.id}: el enlace tiene que empezar por https://`);

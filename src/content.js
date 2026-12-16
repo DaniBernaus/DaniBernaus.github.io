@@ -62,6 +62,7 @@ export const UI = {
     'projects.play': 'Jugar ahora',
     'projects.code': 'Ver el código',
     'projects.demo': 'Probar la demo',
+    'projects.download': 'Descargar para Windows',
     'projects.gallery': 'Capturas de la aplicación',
     'projects.open': 'Ampliar captura',
     'projects.prev': 'Anterior',
@@ -126,6 +127,7 @@ export const UI = {
     'projects.play': 'Juga ara',
     'projects.code': 'Veure el codi',
     'projects.demo': 'Provar la demo',
+    'projects.download': 'Descarregar per a Windows',
     'projects.gallery': "Captures de l'aplicació",
     'projects.open': 'Amplia la captura',
     'projects.prev': 'Anterior',
@@ -190,6 +192,7 @@ export const UI = {
     'projects.play': 'Play now',
     'projects.code': 'View code',
     'projects.demo': 'Try the demo',
+    'projects.download': 'Download for Windows',
     'projects.gallery': 'App screenshots',
     'projects.open': 'Enlarge screenshot',
     'projects.prev': 'Previous',
@@ -605,6 +608,94 @@ export const PROJECTS = [
     ],
     tags: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Blade', 'Tailwind CSS', 'Eloquent', 'Git'],
     links: [{ kind: 'code', url: 'https://github.com/DaniBernaus/gestioPractiques' }],
+  },
+  {
+    id: 'bajalo',
+    name: 'Bájalo',
+    year: '2026',
+    type: { es: 'Aplicación para Windows · Proyecto individual', ca: 'Aplicació per a Windows · Projecte individual', en: 'Windows app · Solo project' },
+    summary: {
+      es: 'Pegas el enlace de un vídeo de YouTube, Instagram Reels, TikTok o X y lo descargas en MP4 con la calidad original o solo el audio en MP3. Es un solo archivo, «Descargar videos.exe», que se abre sin instalar nada y funciona en tu propio ordenador, sin anuncios ni cuentas.',
+      ca: "Enganxes l'enllaç d'un vídeo de YouTube, Instagram Reels, TikTok o X i el descarregues en MP4 amb la qualitat original o només l'àudio en MP3. És un sol arxiu, «Descargar videos.exe», que s'obre sense instal·lar res i funciona al teu ordinador, sense anuncis ni comptes.",
+      en: 'Paste a link from YouTube, Instagram Reels, TikTok or X and download the video as an MP4 in its original quality, or just the audio as an MP3. It is a single file, “Descargar videos.exe”, that opens without installing anything and runs on your own computer, with no ads and no accounts.',
+    },
+    groups: [
+      {
+        title: { es: 'Qué hace', ca: 'Què fa', en: 'What it does' },
+        items: {
+          es: [
+            'MP4 a la calidad original (une el mejor vídeo y el mejor audio con FFmpeg) o MP3 a máxima calidad con título, autor y carátula.',
+            'Progreso en directo, cola de descargas, cancelar y reintentar.',
+            'Errores explicados (vídeo privado, borrado o que pide iniciar sesión) y un botón para actualizar yt-dlp cuando una web cambia.',
+          ],
+          ca: [
+            "MP4 amb la qualitat original (uneix el millor vídeo i el millor àudio amb FFmpeg) o MP3 a màxima qualitat amb títol, autor i caràtula.",
+            'Progrés en directe, cua de descàrregues, cancel·lar i tornar-ho a provar.',
+            "Errors explicats (vídeo privat, esborrat o que demana iniciar sessió) i un botó per actualitzar yt-dlp quan una web canvia.",
+          ],
+          en: [
+            'MP4 in the original quality (merges the best video and best audio with FFmpeg) or top-quality MP3 with title, artist and cover art.',
+            'Live progress, a download queue, cancel and retry.',
+            'Plain-language errors (private, deleted or login-only videos) and a button to update yt-dlp when a site changes.',
+          ],
+        },
+      },
+      {
+        title: { es: 'Para usarlo', ca: 'Per fer-lo servir', en: 'How to use it' },
+        items: {
+          es: [
+            'Descarga «Descargar videos.exe» (Windows 10 y 11, 64 bits) y ábrelo con doble clic: abre la página en el navegador.',
+            'La primera vez descarga sus herramientas (unos 160 MB, solo esa vez). Al cerrar su ventana se cierra todo.',
+            'No está firmado con un certificado de pago, así que Windows puede avisar: «Más información» y «Ejecutar de todas formas».',
+          ],
+          ca: [
+            "Descarrega «Descargar videos.exe» (Windows 10 i 11, 64 bits) i obre'l amb doble clic: obre la pàgina al navegador.",
+            'La primera vegada descarrega les seves eines (uns 160 MB, només aquella vegada). En tancar la seva finestra es tanca tot.',
+            'No està signat amb un certificat de pagament, així que Windows pot avisar: «Més informació» i «Executa igualment».',
+          ],
+          en: [
+            'Download “Descargar videos.exe” (Windows 10 and 11, 64-bit) and double-click it: the page opens in your browser.',
+            'The first time it downloads its tools (about 160 MB, only once). Closing its window shuts everything down.',
+            'It is not signed with a paid certificate, so Windows may warn you: click “More info” and then “Run anyway”.',
+          ],
+        },
+      },
+      {
+        title: { es: 'Por dentro', ca: 'Per dins', en: 'Under the hood' },
+        items: {
+          es: [
+            'Servidor en Node.js sin dependencias que lanza yt-dlp, lee su progreso línea a línea y lo envía a la página con Server-Sent Events.',
+            'El .exe es una Single Executable Application de Node.js (código juntado con esbuild e icono con rcedit) que monta y publica GitHub Actions.',
+            'Instalador que baja yt-dlp, FFmpeg y Deno de sus publicaciones oficiales y comprueba su huella SHA-256 antes de usarlos.',
+            'Seguridad: solo atiende a tu ordenador (127.0.0.1), comprueba Host y Origin, solo acepta enlaces de esas cuatro webs y nunca pasa por la shell.',
+          ],
+          ca: [
+            "Servidor en Node.js sense dependències que llança yt-dlp, llegeix el seu progrés línia a línia i l'envia a la pàgina amb Server-Sent Events.",
+            "L'.exe és una Single Executable Application de Node.js (codi ajuntat amb esbuild i icona amb rcedit) que munta i publica GitHub Actions.",
+            "Instal·lador que baixa yt-dlp, FFmpeg i Deno de les seves publicacions oficials i en comprova l'empremta SHA-256 abans de fer-los servir.",
+            "Seguretat: només atén el teu ordinador (127.0.0.1), comprova Host i Origin, només accepta enllaços d'aquestes quatre webs i mai passa per la shell.",
+          ],
+          en: [
+            'Dependency-free Node.js server that runs yt-dlp, parses its progress line by line and streams it to the page with Server-Sent Events.',
+            'The .exe is a Node.js Single Executable Application (bundled with esbuild, icon set with rcedit), built and published by GitHub Actions.',
+            'An installer that fetches yt-dlp, FFmpeg and Deno from their official releases and checks their SHA-256 checksums before using them.',
+            'Security: it only serves your own computer (127.0.0.1), checks Host and Origin, accepts links from those four sites only and never goes through a shell.',
+          ],
+        },
+      },
+    ],
+    images: [
+      { src: 'img/projects/bajalo-inicio.webp', caption: { es: 'Pantalla principal', ca: 'Pantalla principal', en: 'Main screen' } },
+      { src: 'img/projects/bajalo-descargando.webp', caption: { es: 'Descargando «Spring» (Blender Studio, CC BY)', ca: 'Descarregant «Spring» (Blender Studio, CC BY)', en: 'Downloading “Spring” (Blender Studio, CC BY)' } },
+      { src: 'img/projects/bajalo-lista.webp', caption: { es: 'Descargas terminadas y un error explicado', ca: 'Descàrregues acabades i un error explicat', en: 'Finished downloads and a plain-language error' } },
+    ],
+    tags: ['Node.js', 'JavaScript', 'yt-dlp', 'FFmpeg', 'Server-Sent Events', 'esbuild', 'GitHub Actions', 'HTML', 'CSS', 'Git'],
+    links: [
+      // El .exe no está en el repositorio: lo trae del último Release de Runi4/bajalo
+      // scripts/fetch-bajalo.js al publicar (y al hacer npm run fetch:bajalo).
+      { kind: 'download', url: 'descargar/Descargar%20videos.exe', file: 'Descargar videos.exe' },
+      { kind: 'code', url: 'https://github.com/Runi4/bajalo' },
+    ],
   },
   {
     id: 'centurymc',

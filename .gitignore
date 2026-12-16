@@ -1,4 +1,6 @@
 node_modules/
 dist/
+# "Descargar videos.exe" de Bajalo: lo trae npm run fetch:bajalo al publicar
+public/descargar/
 .DS_Store
 *.log

@@ -106,9 +106,12 @@ function linkButton(link, t) {
     live: { icon: 'external', label: t('projects.live'), cls: 'btn--ghost' },
     code: { icon: 'code', label: t('projects.code'), cls: 'btn--ghost' },
     demo: { icon: 'play', label: t('projects.demo'), cls: 'btn--primary' },
+    download: { icon: 'download', label: t('projects.download'), cls: 'btn--primary' },
   };
   const m = map[link.kind];
-  return `<a class="btn btn--sm ${m.cls}" href="${esc(link.url)}" ${externalAttrs}><span>${esc(m.label)}</span><span class="icon">${icon(m.icon)}</span></a>`;
+  // Las descargas van a un archivo de esta misma web: se guardan con su nombre (link.file).
+  const attrs = link.kind === 'download' ? `download="${esc(link.file)}"` : externalAttrs;
+  return `<a class="btn btn--sm ${m.cls}" href="${esc(link.url)}" ${attrs}><span>${esc(m.label)}</span><span class="icon">${icon(m.icon)}</span></a>`;
 }
 
 function projectMedia(p, lang, t) {
