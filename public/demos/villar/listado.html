@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservar recursos (demo estática)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="csrf-token" content="demo-csrf-token">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/listado.css">
+  <link rel="stylesheet" href="css/demo-banner.css">
+  <style>
+    .extra-field label{font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;}
+    .extra-field input,.extra-field select,.extra-field textarea{
+      width:100%;box-sizing:border-box;
+      padding:.55rem .7rem;border:1px solid #d1d5db;
+      border-radius:9px;font-size:.88rem;font-family:inherit;
+      outline:none;margin-bottom:.6rem;
+    }
+    .extra-field textarea{resize:vertical;min-height:60px;}
+    .familia-filter select{
+      width:100%;padding:.55rem .7rem;border:1px solid #d1d5db;
+      border-radius:9px;font-size:.88rem;margin-bottom:.6rem;
+    }
+    /* Modal overlay */
+    .modal-overlay{
+      display:none;position:fixed;inset:0;
+      background:rgba(0,0,0,.45);
+      align-items:center;justify-content:center;
+      z-index:999;padding:1rem;
+    }
+    .modal-box{
+      background:#fff;width:min(560px,95%);
+      border-radius:20px;padding:1.6rem;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+      max-height:90vh;overflow-y:auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="logo"><img src="img/image.png" alt="Centre Villar"></div>
+    <nav class="menu">
+      <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+      <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+      <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+      <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="side-navbar">
+    <h3>Reserva</h3>
+    <a href="profesor.html">
+      <button type="button">Volver</button>
+    </a>
+    <a href="misreservas.html">
+      <button type="button">Mis reservas</button>
+    </a>
+    <a href="averia-reporte.html">
+      <button type="button">Reportar avería</button>
+    </a>
+    <a href="perfil.html">
+      <button type="button">Mi perfil</button>
+    </a>
+    <a href="index.html">
+      <button type="button">Cerrar sesión</button>
+    </a>
+  </aside>
+
+  <main class="content">
+    <section class="calendar-container">
+
+      <!-- LEFT PANEL -->
+      <div class="calendar-left">
+
+        <div class="title">
+          <h2>Selecciona materiales</h2>
+          <p>Elige la cantidad de cada recurso.</p>
+        </div>
+
+        <div class="selected-info" id="summaryBox">Cargando...</div>
+
+        <!-- CAMPOS ADICIONALES 1.4 -->
+        <div style="margin-top:1rem;">
+          <p style="font-size:.82rem;font-weight:700;color:#374151;margin-bottom:.5rem;">Datos opcionales</p>
+
+          <div class="extra-field">
+            <label for="fGrupo">Grupo</label>
+            <input id="fGrupo" type="text" placeholder="Ej: 1DAW, 2SMX...">
+          </div>
+
+          <div class="extra-field">
+            <label for="fAsignatura">Asignatura</label>
+            <input id="fAsignatura" type="text" placeholder="Ej: Producción audiovisual">
+          </div>
+
+          <div class="extra-field">
+            <label for="fProfesor">Profesor responsable</label>
+            <input id="fProfesor" type="text" placeholder="Nombre del profesor">
+          </div>
+
+          <div class="extra-field">
+            <label for="fComentario">Comentario</label>
+            <textarea id="fComentario" placeholder="Ej: rodaje entrevista exterior grupo Sergio"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:.5rem;">
+          <button id="btnReserve" class="mini primary"
+                  style="width:100%;padding:.9rem;" disabled>
+            Revisar reserva
+          </button>
+        </div>
+
+        <div id="errorBox" style="margin-top:1rem;color:#b91c1c;font-weight:700;"></div>
+
+        <!-- BUSCADOR TEXTO -->
+        <div style="margin-top:1.5rem;">
+          <label style="font-size:.85rem;font-weight:600;color:#374151;display:block;margin-bottom:.4rem;">
+            Buscar recurso
+          </label>
+          <input id="resourceSearch" type="text" placeholder="Escribe para filtrar..."
+                 style="width:100%;box-sizing:border-box;padding:.65rem .8rem;
+                        border:1px solid #d1d5db;border-radius:10px;font-size:.9rem;outline:none;">
+          <div id="searchCount" style="margin-top:.4rem;font-size:.8rem;color:#6b7280;"></div>
+        </div>
+
+        <!-- FILTRO FAMILIA 1.2 -->
+        <div class="familia-filter" style="margin-top:.8rem;">
+          <label style="font-size:.85rem;font-weight:600;color:#374151;display:block;margin-bottom:.4rem;">
+            Filtrar por categoría
+          </label>
+          <select id="familiaFilter">
+            <option value="">— Todas las categorías —</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="calendar-right">
+
+        <div class="title">
+          <h2>Listado de recursos</h2>
+          <p>Selecciona cantidades para reservar.</p>
+        </div>
+
+        <div style="margin:12px 0;padding:10px;background:#eef2ff;border-radius:12px;border:1px solid #c7d2fe;">
+          <strong style="color:#4338ca;">Franjas reservadas:</strong>
+          <div id="selectedSlotsBox" style="margin-top:4px;color:#374151;font-size:.88rem;"></div>
+          <p style="margin:4px 0 0;font-size:.8rem;color:#6b7280;">
+            La cantidad seleccionada se aplicará a todas las franjas.
+          </p>
+        </div>
+
+        <div id="resourcesContainer"></div>
+
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- ========== MODAL RESUMEN (1.5) ========== -->
+<div id="modalResumen" class="modal-overlay" style="display:none;">
+  <div class="modal-box">
+    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.8rem;">Confirmar reserva</h3>
+    <p style="color:#6b7280;font-size:.9rem;margin-bottom:1rem;">
+      Revisa los datos antes de confirmar. Una vez confirmada recibirás un email.
+    </p>
+
+    <div id="resumenContent"></div>
+
+    <div id="resumenError" style="color:#b91c1c;font-weight:600;margin-top:.6rem;"></div>
+
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;">
+      <button class="mini" id="btnCancelResumen">Cancelar</button>
+      <button class="mini primary" id="btnConfirmResumen">Confirmar reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL DETALLE MATERIAL (3.1) ========== -->
+<div id="modalDetalle" class="modal-overlay" style="display:none;">
+  <div class="modal-box" style="width:min(460px,95%);">
+    <div id="detalleContent"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:1.2rem;">
+      <button class="mini" onclick="document.getElementById('modalDetalle').style.display='none'">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/banner.js"></script>
+<script>window.__USER_ID__ = window.MOCK.TEACHER.id;</script>
+<script src="js/listado-demo.js"></script>
+</body>
+</html>

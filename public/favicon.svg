@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Chip con las iniciales DB -->
+  <g stroke="#d9ae55" stroke-width="3" stroke-linecap="round">
+    <path d="M22 6v6M32 6v6M42 6v6M22 52v6M32 52v6M42 52v6M6 22h6M6 32h6M6 42h6M52 22h6M52 32h6M52 42h6"/>
+  </g>
+  <rect x="12" y="12" width="40" height="40" rx="7" fill="#0d1218" stroke="#34d399" stroke-width="2.5"/>
+  <text x="32" y="39.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" fill="#e7edf5">DB</text>
+</svg>

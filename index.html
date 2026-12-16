@@ -1,282 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daniel Bernaus Solé · Desarrollador web</title>
+    <meta name="description" content="Portafolio de Daniel Bernaus Solé, desarrollador web y técnico informático de Barcelona: experiencia, formación y proyectos con Laravel, PHP y JavaScript." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Daniel Bernaus Solé · Desarrollador web" />
+    <meta property="og:description" content="Desarrollador web y técnico informático de Barcelona." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Antes de pintar nada: si el sistema pide menos animaciones, lo marcamos.
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Daniel Bernaus - Portafolio</title>
-  <meta content="Página currículum de Daniel Bernaus Solé" name="description">
-  <meta content="daniel bernaus" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-</head>
-
-<body>
-
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
-
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
-
-      <div class="profile">
-        <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Daniel Bernaus </a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://twitter.com/Dani_Bernaus" class="twitter"><i class="bx bxl-twitter"></i></a>
-          <a href="https://github.com/Runi4" class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://www.instagram.com/dani_bernaus/" class="instagram"><i class="bx bxl-instagram"></i></a>
-          <a href="https://discord.com/users/302160068508516354" class="discord"><i class="bx bxl-discord"></i></a>
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Inicio</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>Sobre</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Currículum</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Proyectos</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
+    <!-- Fondo: manchas de color con parallax y la escena 3D -->
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a" data-depth="0.08"></span>
+      <span class="blob blob--b" data-depth="0.16"></span>
+      <span class="blob blob--c" data-depth="0.24"></span>
     </div>
-  </header><!-- End Header -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><span></span></div>
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Daniel Bernaus Solé</h1>
-      <p><span class="typed" data-typed-items="Informático, Programador, Editor de vídeos"></span></p>
-    </div>
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Sobre mi</h2>
-          <p>Soy un joven apasionado por el mundo de la informática y el desarrollo web. Con una sólida formación en informática obtenida a través de la FP de informática en Barcelona, he adquirido conocimientos y habilidades en programación y diseño web.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Datos personales</h3>
-            <p class="fst-italic">
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Nombre:</strong> <span>Daniel Bernaus Solé</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Ciudad:</strong> <span><a href="https://goo.gl/maps/xtRv356dyedAGWVC6?coh=178572&entry=tt">Barcelona, Cataluña</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Redes sociales:</strong> <span><a href="https://www.instagram.com/dani_bernaus/">@Dani_Bernaus</a></span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Linkedin:</strong> <span><a href="https://www.linkedin.com/in/daniel-bernaus/">Daniel Bernaus</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Estduios:</strong> <span><a href="https://escoladeltreball.org/ca/formacio/oferta-formativa/cfgs/37/desenvolupament-d-aplicacions-web">FP2 Desarrollo de aplicaciones web</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>e-mail:</strong> <span>DaniBernausSolel@gmail.com</span></li>
-                </ul>
-              </div>
-            </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#top" aria-label="Daniel Bernaus Solé">
+          <span class="logo-chip" aria-hidden="true">DB</span>
+          <span class="logo-text">Daniel Bernaus</span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#about" data-i18n="nav.about">Sobre mí</a>
+          <a href="#experience" data-i18n="nav.experience">Experiencia</a>
+          <a href="#skills" data-i18n="nav.skills">Habilidades</a>
+          <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+          <a href="#contact" data-i18n="nav.contact">Contacto</a>
+        </nav>
+        <div class="header-tools">
+          <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Idioma">
+            <button type="button" data-lang="es">ES</button>
+            <button type="button" data-lang="ca">CA</button>
+            <button type="button" data-lang="en">EN</button>
           </div>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:nav.menu" aria-label="Abrir menú">
+            <span></span><span></span>
+          </button>
         </div>
-
       </div>
-    </section><!-- End About Section -->
-    <!-- Conocimientos Section -->
-    <section id="skills">
-      <table>
-        <tr>
-            <td><img src="assets/img/skills/sql.png" width="100" height="100" alt="Imagen 1"></td>
-            <td><img src="assets/img/skills/java.png" width="100" height="100" alt="Imagen 2"></td>
-            <td><img src="assets/img/skills/js.png" width="100" height="100" alt="Imagen 3"></td>
-            <td><img src="assets/img/skills/html.png" width="100" height="100" alt="Imagen 4"></td>
-            <td><img src="assets/img/skills/css.png" width="100" height="100" alt="Imagen 5"></td>
-        </tr>
-    </table>
-    </section><!-- /Skills Section -->
-<!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
+    </header>
 
-        <div class="section-title">
-          <h2>Currículum</h2>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Resumen</h3>
-            <div class="resume-item pb-0">
-              <h4>Daniel Bernaus Solé</h4>
-              <p><em>Técnico informático con 9 meses de experiencia en trabajos relacionados con hardware, software y mantenimiento general de equipos informáticos</em></p>
-              <ul>
-                <li>Barcelona</li>
-                <li>DaniBernausSole@gmail.com</li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title">Experiencia laboral</h3>
-            <div class="resume-item">
-              <h4>Informático</h4>
-              <h5>Noviembre 2022 - Julio 2023</h5><br>
-              <a href="https://lamuntanyeta.cat/"><em>Escola la Muntanyeta </em></a> 
-              <br><br><ul>
-                <li>Gestión y configuración de equipos informáticos</li>
-                <li>Instalación y configuración de sistemas operativos</li>
-                <li>Mantenimiento informático general</li>
-                <li>Gestión de redes</li>
-                <li>Edición de vídeos</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Reponedor - Profesional de secos</h4>
-              <h5>Octubre 2023 - Actualmente</h5><br>
-              <a href="https://www.linkedin.com/company/bon-preu-sau/mycompany/"><em>Bon Preu S.A.U.</em></a> 
-              <br><br><ul>
-                <li>Reposición de productos</li>
-                <li>Reposición de frescos</li>
-                <li>Atención al cliente</li>
-              </ul>
+    <main id="main">
+      <!-- PORTADA -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-hello mono" data-i18n="hero.hello">Hola, soy</p>
+            <h1 class="hero-name" data-split>Daniel <span class="hero-name-last">Bernaus Solé</span></h1>
+            <p class="hero-role"><span class="gradient-text" data-i18n="hero.role">Desarrollador web y técnico informático</span></p>
+            <p class="hero-text" data-i18n="hero.text">Monto ordenadores, configuro redes y programo aplicaciones web. Me gusta entender cómo funciona todo, desde la placa base hasta el navegador.</p>
+            <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Estudiando DAW en Barcelona</span></p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#projects"><span data-i18n="hero.projects">Ver proyectos</span><span class="icon" data-icon="arrowDown"></span></a>
+              <a class="btn btn--ghost" href="#contact"><span data-i18n="hero.contact">Contactar</span></a>
+              <div class="socials" data-socials="github,linkedin"></div>
             </div>
           </div>
-          
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Estudios</h3>
-            <div class="resume-item">
-              <h4>ESO</h4>
-              <h5>2017 - 2021</h5>
-              <p><em>IES Ernest Lluch</em></p>
-            </div>
-            <div class="resume-item">
-                <h4>Sistemas microinformáticos y redes</h4>
-                <h5>2021 - 2023</h5>
-                <p><em>Mare de Déu de la Mercè</em></p>
-                <p>Habilidades para la instalación, mantenimiento y gestión de sistemas informáticos,
-                   así como la configuración y resolución de problemas en redes y servicios de comunicaciones.</p>
-              </div>
-              <div class="resume-item">
-                <h4>Desarrollo de aplicaciones web</h4>
-                <h5>2024 - Actualmente</h5>
-                <p><em>Mare de Déu de la Mercè</em></p>
-                <p>Habilidades en JAVA y JavaScript, en lenguaje de marcas (HTML, CSS, XML...),
-                   en base de datos (SQL) y en entornos de desarollo (NetBeans, VSCode, etc).</p>
-              </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-anchor" id="chip-anchor"></div>
+            <span class="float-tag" style="--x: 4%; --y: 14%; --d: 0s" data-mouse="18">&lt;html&gt;</span>
+            <span class="float-tag" style="--x: 74%; --y: 6%; --d: -2s" data-mouse="-24">Laravel</span>
+            <span class="float-tag" style="--x: 82%; --y: 72%; --d: -4s" data-mouse="14">SQL</span>
+            <span class="float-tag" style="--x: 0%; --y: 78%; --d: -1s" data-mouse="-16">RJ45</span>
+            <span class="float-tag" style="--x: 40%; --y: 92%; --d: -3s" data-mouse="22">{ js }</span>
           </div>
         </div>
+        <a class="scroll-hint" href="#about"><span class="mouse" aria-hidden="true"><span></span></span><span class="mono" data-i18n="hero.scroll">Desliza</span></a>
+      </section>
 
+      <!-- SOBRE MÍ -->
+      <section class="section" id="about">
+        <span class="ghost-number" data-parallax="-0.25" aria-hidden="true">01</span>
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="section-index mono">01</span>
+            <h2 data-i18n="about.title">Sobre mí</h2>
+          </header>
+          <div class="about-grid">
+            <div class="photo-wrap reveal reveal--flip">
+              <figure class="photo-card tilt">
+                <span class="photo-glow" aria-hidden="true"></span>
+                <div class="photo-frame tilt-layer">
+                  <img src="img/profile.webp" width="640" height="640" alt="Foto de Daniel Bernaus Solé" data-i18n-attr="alt:about.photo" loading="lazy" decoding="async" />
+                </div>
+                <span class="corner corner--tl" aria-hidden="true"></span>
+                <span class="corner corner--br" aria-hidden="true"></span>
+                <figcaption class="photo-badge"><span class="icon" data-icon="pin"></span>Barcelona</figcaption>
+                <span class="glare" aria-hidden="true"></span>
+              </figure>
+            </div>
+            <div class="about-copy">
+              <p class="reveal" data-i18n="about.p1"></p>
+              <p class="reveal" data-i18n="about.p2"></p>
+              <p class="reveal" data-i18n="about.p3"></p>
+              <ul class="stats" id="stats"></ul>
+              <div class="spoken reveal">
+                <h3 class="mini-title mono" data-i18n="about.languages">Idiomas</h3>
+                <ul id="spoken"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cinta que se mueve al bajar -->
+      <div class="band" aria-hidden="true">
+        <div class="band-row" data-band="1"></div>
+        <div class="band-row band-row--alt" data-band="-1"></div>
       </div>
-    </section><!-- End Resume Section -->
 
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
+      <!-- EXPERIENCIA Y FORMACIÓN -->
+      <section class="section" id="experience">
+        <span class="ghost-number ghost-number--right" data-parallax="-0.25" aria-hidden="true">02</span>
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="section-index mono">02</span>
+            <h2 data-i18n="exp.title">Experiencia</h2>
+          </header>
+          <ol class="timeline" id="timeline"></ol>
 
-        <div class="section-title">
-          <h2>Proyectos</h2>
+          <header class="section-head section-head--sub reveal">
+            <span class="section-index mono">02.1</span>
+            <h3 data-i18n="edu.title">Formación</h3>
+          </header>
+          <div class="edu-grid" id="education"></div>
         </div>
+      </section>
 
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">Todos</li>
-              <li data-filter=".filter-app">Hardware</li>
-              <li data-filter=".filter-card">Software</li>
-              <li data-filter=".filter-web">Otros</li>
-            </ul>
+      <!-- HABILIDADES -->
+      <section class="section" id="skills">
+        <span class="ghost-number" data-parallax="-0.25" aria-hidden="true">03</span>
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="section-index mono">03</span>
+            <h2 data-i18n="skills.title">Habilidades</h2>
+          </header>
+          <div class="skills-grid">
+            <div class="sphere-wrap reveal">
+              <div class="sphere" id="sphere" aria-hidden="true"></div>
+              <p class="sphere-hint mono"><span class="icon" data-icon="drag"></span><span data-i18n="skills.hint">Arrastra la esfera para girarla</span></p>
+            </div>
+            <div class="skill-groups" id="skill-groups"></div>
           </div>
         </div>
+      </section>
 
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+      <!-- PROYECTOS -->
+      <section class="section" id="projects">
+        <span class="ghost-number ghost-number--right" data-parallax="-0.25" aria-hidden="true">04</span>
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="section-index mono">04</span>
+            <h2 data-i18n="projects.title">Proyectos</h2>
+          </header>
+          <div class="projects" id="project-list"></div>
+        </div>
+      </section>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="CenTuryMC es mi servidor del videojuego de Miencraft y yo me he encargado del tema de las webs."><i class="bx bx-plus"></i></a>
-                <a href="https://centurymc.es/" title="Más detalles"><i class="bx bx-link"></i></a>
+      <!-- CONTACTO -->
+      <section class="section section--contact" id="contact">
+        <span class="ghost-number" data-parallax="-0.25" aria-hidden="true">05</span>
+        <div class="container">
+          <header class="section-head reveal">
+            <span class="section-index mono">05</span>
+            <h2 data-i18n="contact.title">Contacto</h2>
+          </header>
+          <div class="contact-grid">
+            <div class="contact-copy reveal">
+              <p class="contact-lead gradient-text" data-i18n="contact.lead">¿Hablamos?</p>
+              <p data-i18n="contact.text"></p>
+              <div class="email-box">
+                <a class="email-link" id="email-link" href="#"><span class="icon" data-icon="mail"></span><span id="email-text"></span></a>
+                <button class="copy-btn" type="button" id="copy-email"><span class="icon" data-icon="copy"></span><span data-i18n="contact.copy">Copiar</span></button>
               </div>
+              <p class="mini-title mono" data-i18n="contact.elsewhere">También estoy en</p>
+              <ul class="contact-links" id="contact-links"></ul>
+            </div>
+            <div class="reveal reveal--flip" style="--d: 1">
+            <form class="contact-form tilt-soft" id="contact-form" novalidate>
+              <label>
+                <span data-i18n="contact.name">Tu nombre</span>
+                <input name="name" type="text" autocomplete="name" required maxlength="80" />
+              </label>
+              <label>
+                <span data-i18n="contact.message">Tu mensaje</span>
+                <textarea name="message" rows="6" required maxlength="3000"></textarea>
+              </label>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <button class="btn btn--primary btn--full" type="submit"><span data-i18n="contact.send">Enviar mensaje</span><span class="icon" data-icon="send"></span></button>
+              <p class="form-note" data-i18n="contact.note"></p>
+            </form>
             </div>
           </div>
+        </div>
+      </section>
+    </main>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Briefdesk es mi propuesta de MOD de PC que serviria para todas esas personas que quieren no solo llevarse su ordenador sino también TODO su escritorio (incluyendo periféricos)."><i class="bx bx-plus"></i></a>
-                <a href="https://bit.ly/BriefdeskPresentacion" title="Más detalles"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="BriefGame es mi propio videojuego creado desde 0 (sin ayuda de IAs) hecho en Python."><i class="bx bx-plus"></i></a>
-                <a href="https://bit.ly/briefgame" title="Más detalles"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Anony-Matrix es el canal de YouTube que cree de vídeos de informática (el canal original fue borrado ya que como fue un proyecto escolar una vez terminó el curso perdimos el acceso a la cuenta)."><i class="bx bx-plus"></i></a>
-                <a href="https://www.youtube.com/@Anony_Matrix" title="Más detalles"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><span data-i18n="footer.made">Diseñado y programado por Daniel Bernaus Solé.</span> <span class="dim">© <span id="year">2026</span> · <span data-i18n="footer.built">Hecho con Vite y Three.js</span></span></p>
+        <a class="to-top" href="#top"><span data-i18n="footer.top">Volver arriba</span><span class="icon" data-icon="arrowUp"></span></a>
       </div>
-    </section>
-  </main><!-- End #main -->
+    </footer>
 
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <div class="credits">
-        Hecha por <a href="https://www.instagram.com/dani_bernaus/">Daniel Bernaus</a>
-      </div>
-    </div>
-  </footer><!-- End  Footer -->
+    <!-- Visor de capturas -->
+    <dialog class="lightbox" id="lightbox">
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button class="lb-btn lb-close" type="button" data-lb="close" data-i18n-attr="aria-label:projects.close" aria-label="Cerrar"><span class="icon" data-icon="close"></span></button>
+      <button class="lb-btn lb-prev" type="button" data-lb="prev" data-i18n-attr="aria-label:projects.prev" aria-label="Anterior"><span class="icon" data-icon="chevronLeft"></span></button>
+      <button class="lb-btn lb-next" type="button" data-lb="next" data-i18n-attr="aria-label:projects.next" aria-label="Siguiente"><span class="icon" data-icon="chevronRight"></span></button>
+    </dialog>
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

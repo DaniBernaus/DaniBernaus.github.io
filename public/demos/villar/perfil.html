@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <title>Mi perfil (demo estática)</title>
+  <meta name="csrf-token" content="demo-csrf-token">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/misreservas.css">
+  <link rel="stylesheet" href="css/demo-banner.css">
+  <style>
+    .perfil-card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 24px rgba(0,0,0,.08);max-width:520px;}
+    .form-section{margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid #f3f4f6;}
+    .form-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+    .form-section h3{font-size:1rem;font-weight:700;color:#111827;margin-bottom:1rem;}
+    .form-row{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;}
+    .form-row label{font-size:.85rem;font-weight:600;color:#374151;}
+    .form-row input{padding:.6rem .8rem;border:1px solid #d1d5db;border-radius:10px;font-family:inherit;font-size:.9rem;width:100%;box-sizing:border-box;}
+    .form-row .hint{font-size:.78rem;color:#9ca3af;margin-top:.2rem;}
+    .alert{padding:.75rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600;margin-bottom:1rem;display:none;}
+    .alert.success{background:#dcfce7;color:#166534;border:1px solid #86efac;}
+    .alert.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="logo"><img src="img/image.png" alt="Centre Villar"></div>
+    <nav class="menu">
+      <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+      <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+      <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+      <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side-navbar">
+    <h3>Panel</h3>
+    <a href="profesor.html"><button type="button">Inicio</button></a>
+    <a href="misreservas.html"><button type="button">Mis reservas</button></a>
+    <button type="button" class="active">Mi perfil</button>
+    <a href="averia-reporte.html"><button type="button">Reportar avería</button></a>
+    <a href="index.html"><button type="button">Cerrar sesión</button></a>
+  </aside>
+
+  <main class="content">
+    <div style="padding:1.5rem;">
+      <div class="perfil-card">
+        <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:.3rem;">Mi perfil</h2>
+        <p style="color:#6b7280;margin-bottom:1.5rem;font-size:.9rem;">
+          Actualiza tus datos personales. El email de acceso no puede modificarse.
+        </p>
+
+        <div id="alertBox" class="alert"></div>
+
+        <!-- DATOS PERSONALES -->
+        <div class="form-section">
+          <h3>Datos personales</h3>
+          <div class="form-row">
+            <label>Nombre</label>
+            <input type="text" id="inpNom">
+          </div>
+          <div class="form-row">
+            <label>Email de acceso</label>
+            <input type="email" id="inpEmail" disabled
+                   style="background:#f9fafb;color:#9ca3af;">
+            <span class="hint">El email de acceso no puede modificarse.</span>
+          </div>
+          <div class="form-row">
+            <label>Email de notificaciones</label>
+            <input type="email" id="inpCorreo">
+            <span class="hint">Si lo dejas vacío, usaremos tu email de acceso.</span>
+          </div>
+          <button class="mini primary" id="btnGuardarDatos" style="margin-top:.4rem;">
+            Guardar datos
+          </button>
+        </div>
+
+        <!-- CAMBIAR CONTRASEÑA -->
+        <div class="form-section">
+          <h3>Cambiar contraseña</h3>
+          <div class="form-row">
+            <label>Contraseña actual</label>
+            <input type="password" id="inpActual" autocomplete="current-password">
+          </div>
+          <div class="form-row">
+            <label>Nueva contraseña</label>
+            <input type="password" id="inpNueva" autocomplete="new-password">
+          </div>
+          <div class="form-row">
+            <label>Confirmar nueva contraseña</label>
+            <input type="password" id="inpConfirmar" autocomplete="new-password">
+          </div>
+          <button class="mini primary" id="btnGuardarPass" style="margin-top:.4rem;">
+            Cambiar contraseña
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/banner.js"></script>
+<script src="js/perfil-demo.js"></script>
+</body>
+</html>

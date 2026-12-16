@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis Reservas (demo estática)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="csrf-token" content="demo-csrf-token">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/misreservas.css">
+  <link rel="stylesheet" href="css/demo-banner.css">
+  <style>
+    .filter-bar{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap;}
+    .filter-btn{
+      padding:.4rem .9rem;border:1px solid #d1d5db;border-radius:8px;
+      background:#fff;cursor:pointer;font-size:.85rem;font-weight:500;color:#374151;
+      transition:background .15s,color .15s,border-color .15s;
+    }
+    .filter-btn.active{background:#667eea;color:#fff;border-color:#667eea;}
+    .modal-overlay{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
+      align-items:center;justify-content:center;z-index:999;padding:1rem;
+    }
+    .modal-box{
+      background:#fff;width:min(600px,95%);border-radius:20px;padding:1.6rem;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto;
+    }
+    .resource-picker-item{
+      display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+      padding:.5rem .6rem;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:.4rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="logo"><img src="img/image.png" alt="Centre Villar"></div>
+    <nav class="menu">
+      <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+      <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+      <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+      <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="side-navbar">
+    <h3>Panel</h3>
+    <a href="profesor.html">
+      <button type="button">Inicio</button>
+    </a>
+    <button type="button" class="active">Mis reservas</button>
+    <a href="averia-reporte.html">
+      <button type="button">Reportar avería</button>
+    </a>
+    <a href="perfil.html">
+      <button type="button">Mi perfil</button>
+    </a>
+    <a href="index.html">
+      <button type="button">Cerrar sesión</button>
+    </a>
+  </aside>
+
+  <main class="content">
+    <div class="reservas-grid">
+
+      <!-- MIS RESERVAS -->
+      <div class="reservas-card primary">
+        <div class="reservas-card-header">
+          <h2>Mis reservas <span class="badge-main">Principal</span></h2>
+          <p>Modifica, repite o anula tus reservas.</p>
+        </div>
+
+        <!-- FILTROS 1.7 -->
+        <div class="filter-bar" style="padding:0 1rem;">
+          <button class="filter-btn active" data-filter="todas">Todas</button>
+          <button class="filter-btn" data-filter="activas">Solo activas</button>
+          <button class="filter-btn" data-filter="pasadas">Solo pasadas</button>
+        </div>
+
+        <div class="reservas-card-body">
+          <div style="overflow:auto;max-height:620px;">
+            <table style="width:100%;border-collapse:separate;border-spacing:0;"
+                   id="tblMisReservas"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TODAS LAS RESERVAS -->
+      <div class="reservas-card">
+        <div class="reservas-card-header">
+          <h2>Todas las reservas</h2>
+          <p>Reservas activas de todos los usuarios.</p>
+        </div>
+        <div class="reservas-card-body">
+          <div style="overflow:auto;max-height:620px;">
+            <table style="width:100%;border-collapse:separate;border-spacing:0;"
+                   id="tblAllReservas"></table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- ========== MODAL MODIFICAR (1.8) ========== -->
+<div id="modalEdit" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size:1.1rem;font-weight:800;">Modificar materiales</h3>
+    <p style="color:#6b7280;margin-bottom:1rem;font-size:.9rem;">
+      Añade, elimina o cambia cantidades. Mínimo 1 recurso.
+    </p>
+    <div id="editErrorBox" style="color:#b91c1c;font-weight:600;margin-bottom:.8rem;"></div>
+    <div id="editItemsContainer"></div>
+    <div id="editLoading" style="display:none;text-align:center;margin-top:.8rem;">Guardando...</div>
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;">
+      <button class="mini" id="btnCancelEdit">Cancelar</button>
+      <button class="mini primary" id="btnSaveEdit">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL CONFIRMAR DEVOLUCIÓN ========== -->
+<div id="modalConfirmReturn" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.4rem;">Confirmar devolución</h3>
+    <p style="color:#6b7280;margin-bottom:1rem;font-size:.9rem;">
+      Indica si la devolución ha tenido alguna incidencia.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;">
+      <label style="display:flex;align-items:center;gap:.4rem;font-size:.9rem;">
+        <input type="radio" name="returnIncident" id="returnIncidentNo" value="0" checked>
+        Sin incidencias
+      </label>
+      <label style="display:flex;align-items:center;gap:.4rem;font-size:.9rem;">
+        <input type="radio" name="returnIncident" id="returnIncidentYes" value="1">
+        Con incidencia
+      </label>
+    </div>
+
+    <div id="returnIncidentResourceBox" style="display:none;margin-bottom:1rem;">
+      <label style="display:block;font-size:.9rem;font-weight:600;margin-bottom:.35rem;">
+        ¿Qué material/es tienen la incidencia?
+      </label>
+      <div id="returnIncidentResourcesList"
+           style="display:flex;flex-direction:column;gap:.35rem;max-height:160px;
+                  overflow:auto;border:1px solid #e5e7eb;border-radius:12px;padding:.6rem .75rem;">
+      </div>
+    </div>
+
+    <textarea id="returnComment" placeholder="Comentario (opcional)"
+              style="width:100%;min-height:80px;padding:.6rem .75rem;border-radius:12px;
+                     border:1px solid #e5e7eb;font-family:inherit;font-size:.9rem;resize:vertical;"></textarea>
+
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;">
+      <button class="mini" id="btnCancelReturn">Cancelar</button>
+      <button class="mini primary" id="btnConfirmReturn">Confirmar devolución</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL REPETIR (1.9) ========== -->
+<div id="modalRepeat" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.4rem;">Repetir reserva</h3>
+    <p style="color:#6b7280;margin-bottom:1rem;font-size:.9rem;">
+      Selecciona la nueva fecha. La misma franja horaria se reservará con el mismo material.
+    </p>
+
+    <div id="repeatStep1">
+      <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:.3rem;">Nueva fecha</label>
+      <input type="date" id="repeatDateInput"
+             style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid #d1d5db;margin-bottom:.8rem;">
+      <div id="repeatError" style="color:#b91c1c;font-weight:600;margin-bottom:.6rem;"></div>
+      <div style="display:flex;gap:.6rem;justify-content:flex-end;">
+        <button class="mini" id="btnCancelRepeat">Cancelar</button>
+        <button class="mini primary" id="btnCheckRepeat">Comprobar disponibilidad</button>
+      </div>
+    </div>
+
+    <div id="repeatStep2" style="display:none;">
+      <div id="repeatAvailInfo"></div>
+      <div id="repeatUnavailableList" style="margin:.8rem 0;"></div>
+      <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
+        <button class="mini" id="btnBackRepeat">← Cambiar fecha</button>
+        <button class="mini" id="btnCancelRepeat2">Cancelar</button>
+        <button class="mini primary" id="btnConfirmRepeat">Confirmar nueva reserva</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/banner.js"></script>
+<script>window.__USER_ID__ = window.MOCK.TEACHER.id;</script>
+<script src="js/misreservas-demo.js"></script>
+</body>
+</html>

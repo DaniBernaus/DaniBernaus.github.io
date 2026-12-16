@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Reservas - Panel de Administración (demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin/gestion.css">
+    <link rel="stylesheet" href="../css/demo-banner.css">
+    <style>
+        .grid.grid-full { grid-template-columns: 1fr; }
+        .filter-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.8rem;}
+        .filter-row label{font-size:.8rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;}
+        .filter-row input,.filter-row select{
+            padding:.45rem .65rem;border:1px solid #d1d5db;border-radius:8px;font-size:.88rem;
+            background:#fff;font-family:inherit;
+        }
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:999;padding:1rem;}
+        .modal-overlay.open{display:flex;}
+        .modal-box{background:#fff;width:min(460px,95%);border-radius:16px;padding:1.8rem;box-shadow:0 20px 50px rgba(0,0,0,.18);}
+        .pill{display:inline-block;padding:.15rem .55rem;border-radius:20px;font-size:.78rem;font-weight:600;}
+        .pill.ok{background:#dcfce7;color:#166534;}
+        .pill.warn{background:#fef9c3;color:#92400e;}
+        .pill.bad{background:#fee2e2;color:#991b1b;}
+        .pill.inactive{background:#f3f4f6;color:#6b7280;}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo"><img src="../img/image.png" alt="Centre Villar"></div>
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="side-navbar">
+        <h3>Gestion</h3>
+        <a href="usuarios.html"><button class="navbtn" type="button">Usuarios</button></a>
+        <a href="materiales.html"><button class="navbtn" type="button">Material</button></a>
+        <a href="espacios.html"><button class="navbtn" type="button">Espacios</button></a>
+        <a href="reservas.html"><button class="navbtn active" type="button">Reservas</button></a>
+        <h3 style="margin-top:1.2rem;">Averias</h3>
+        <a href="averias-material.html"><button class="navbtn" type="button">Material</button></a>
+        <h3 style="margin-top:1.2rem;">Estadisticas</h3>
+        <a href="estadisticas-material.html"><button class="navbtn" type="button">Material</button></a>
+        <div class="bottom-actions">
+            <a href="../index.html"><button class="navbtn" type="button">Volver al inicio (demo)</button></a>
+            <a href="../index.html"><button class="logout" type="button">Cerrar sesión</button></a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>Reservas</h2>
+                    <p id="reservasCount">Gestión de reservas</p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <!-- FILTROS -->
+                <form id="formFiltroReservas">
+                    <div class="filter-row">
+                        <div>
+                            <label>Profesor</label>
+                            <input name="nom" type="text" placeholder="Nombre del profesor">
+                        </div>
+                        <div>
+                            <label>Estado</label>
+                            <select name="estado">
+                                <option value="">Todos</option>
+                                <option value="activa">Activa</option>
+                                <option value="pendiente_devolucion">Pend. devolución</option>
+                                <option value="finalizada">Finalizada</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Fecha desde</label>
+                            <input name="fecha_desde" type="date">
+                        </div>
+                        <div>
+                            <label>Fecha hasta</label>
+                            <input name="fecha_hasta" type="date">
+                        </div>
+                        <div style="align-self:flex-end;display:flex;gap:.4rem;">
+                            <button class="btn" type="submit">Filtrar</button>
+                            <button class="btn" type="button" id="btnClearFilter">Limpiar</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="view">
+                    <div class="grid grid-full">
+                        <div class="card">
+                            <div class="card-head"><h3>Lista de reservas</h3></div>
+                            <div class="card-body">
+                                <div style="overflow:auto;">
+                                    <table id="table-reservas">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Profesor</th>
+                                                <th>Fecha</th>
+                                                <th>Hora</th>
+                                                <th>Estado</th>
+                                                <th>Grupo / Asig.</th>
+                                                <th>Recurso</th>
+                                                <th>Uds.</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyReservas">
+                                            <tr><td colspan="9" style="padding:1rem;color:#6b7280;">Cargando...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL ELIMINAR CON MOTIVO -->
+<div id="modalDelete" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.4rem;">Eliminar reserva</h3>
+        <p style="color:#6b7280;font-size:.9rem;margin-bottom:1rem;">
+            El profesor recibirá un email con el motivo de la cancelación.
+        </p>
+        <form id="formDelete">
+            <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:.3rem;">
+                Motivo de la cancelación <span style="color:#dc2626;">*</span>
+            </label>
+            <textarea id="motivoInput" required
+                      style="width:100%;min-height:90px;padding:.6rem .75rem;border:1px solid #d1d5db;border-radius:10px;
+                             font-family:inherit;font-size:.9rem;resize:vertical;margin-bottom:1rem;"
+                      placeholder="Explica el motivo..."></textarea>
+            <div style="display:flex;gap:.6rem;justify-content:flex-end;">
+                <button type="button" class="btn" id="btnCancelDelete">Cancelar</button>
+                <button type="submit" class="btn btn-delete" style="background:#dc2626;color:#fff;border:none;padding:.55rem 1.1rem;border-radius:8px;cursor:pointer;font-weight:600;">
+                    Confirmar eliminación
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/mock-data.js"></script>
+<script src="../js/banner.js"></script>
+<script src="../js/admin-reservas-demo.js"></script>
+</body>
+</html>

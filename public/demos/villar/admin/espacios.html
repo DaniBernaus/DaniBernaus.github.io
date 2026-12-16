@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Espacios - Panel de Administración (demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin/gestion.css">
+    <link rel="stylesheet" href="../css/demo-banner.css">
+    <style>
+        .thumb{width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #e5e7eb;}
+        .pill{display:inline-block;padding:.15rem .55rem;border-radius:20px;font-size:.78rem;font-weight:600;}
+        .pill.ok{background:#dcfce7;color:#166534;}
+        .pill.inactive{background:#f3f4f6;color:#6b7280;}
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:999;padding:1rem;}
+        .modal-overlay.open{display:flex;}
+        .modal-box{background:#fff;width:min(540px,95%);border-radius:16px;padding:1.8rem;box-shadow:0 20px 50px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto;}
+        .form-row{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;}
+        .form-row label{font-size:.85rem;font-weight:600;color:#374151;}
+        .form-row input,.form-row textarea{padding:.55rem .75rem;border:1px solid #d1d5db;border-radius:8px;font-family:inherit;font-size:.9rem;}
+        .form-row textarea{resize:vertical;min-height:70px;}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo"><img src="../img/image.png" alt="Centre Villar"></div>
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="side-navbar">
+        <h3>Gestion</h3>
+        <a href="usuarios.html"><button class="navbtn" type="button">Usuarios</button></a>
+        <a href="materiales.html"><button class="navbtn" type="button">Material</button></a>
+        <a href="espacios.html"><button class="navbtn active" type="button">Espacios</button></a>
+        <a href="reservas.html"><button class="navbtn" type="button">Reservas</button></a>
+        <h3 style="margin-top:1.2rem;">Averias</h3>
+        <a href="averias-material.html"><button class="navbtn" type="button">Material</button></a>
+        <h3 style="margin-top:1.2rem;">Estadisticas</h3>
+        <a href="estadisticas-material.html"><button class="navbtn" type="button">Material</button></a>
+        <div class="bottom-actions">
+            <a href="../index.html"><button class="navbtn" type="button">Volver al inicio (demo)</button></a>
+            <a href="../index.html"><button class="logout" type="button">Cerrar sesión</button></a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>Espacios</h2>
+                    <p>Gestión de espacios reservables (aulas, laboratorios, salas...)</p>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <div class="toolbar">
+                    <form id="formSearchEspacios">
+                        <div class="search">
+                            <span>Buscar</span>
+                            <input name="nom" id="searchNom" type="text" placeholder="Buscar por nombre">
+                            <button class="btn" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <button class="btn" type="button" id="btnClearFilter">Limpiar filtro</button>
+                </div>
+
+                <div class="view">
+                    <div class="grid">
+                        <!-- TABLA -->
+                        <div class="card">
+                            <div class="card-head"><h3>Lista de espacios</h3></div>
+                            <div class="card-body">
+                                <div style="overflow:auto;">
+                                    <table id="table-espacios">
+                                        <thead>
+                                            <tr>
+                                                <th>Img</th>
+                                                <th>ID</th>
+                                                <th>Nombre</th>
+                                                <th>Ubicación</th>
+                                                <th>Cap.</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyEspacios">
+                                            <tr><td colspan="7" style="padding:1rem;color:#6b7280;">Cargando...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CREAR -->
+                        <div class="card">
+                            <div class="card-head"><h3>Crear espacio</h3></div>
+                            <div class="card-body">
+                                <form id="formCrearEspacio">
+                                    <div class="form">
+                                        <div>
+                                            <label>Nombre</label>
+                                            <input name="nom" placeholder="Ej: Aula 109" required>
+                                        </div>
+                                        <div>
+                                            <label>Capacidad (personas)</label>
+                                            <input name="capacidad" type="number" min="1" value="1">
+                                        </div>
+                                        <div>
+                                            <label>Ubicación</label>
+                                            <input name="ubicacion" placeholder="Ej: Edificio B, planta 2">
+                                        </div>
+                                        <div>
+                                            <label>Descripción</label>
+                                            <textarea name="descripcion" placeholder="Descripción del espacio..."></textarea>
+                                        </div>
+                                        <div>
+                                            <label>Imagen</label>
+                                            <input type="file" name="imagen" accept="image/*" disabled title="No disponible en la demo estática">
+                                        </div>
+                                    </div>
+                                    <div class="divider"></div>
+                                    <button class="btn" type="submit">Crear espacio</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL EDITAR ESPACIO -->
+<div id="modalEdit" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem;">Editar espacio</h3>
+        <form id="formEdit">
+            <div class="form-row">
+                <label>Nombre</label>
+                <input type="text" name="nom" id="editNom" required>
+            </div>
+            <div class="form-row">
+                <label>Capacidad</label>
+                <input type="number" name="capacidad" id="editCapacidad" min="1">
+            </div>
+            <div class="form-row">
+                <label>Ubicación</label>
+                <input type="text" name="ubicacion" id="editUbicacion">
+            </div>
+            <div class="form-row">
+                <label>Descripción</label>
+                <textarea name="descripcion" id="editDescripcion"></textarea>
+            </div>
+            <div class="form-row">
+                <label>Imagen (no disponible en la demo)</label>
+                <input type="file" name="imagen" accept="image/*" disabled>
+            </div>
+            <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;">
+                <button type="button" class="btn" id="btnCancelEdit">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/mock-data.js"></script>
+<script src="../js/banner.js"></script>
+<script src="../js/admin-espacios-demo.js"></script>
+</body>
+</html>

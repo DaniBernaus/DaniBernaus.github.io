@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="demo-csrf-token">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <title>Panel Principal (demo estática)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/profe.css">
+  <link rel="stylesheet" href="css/demo-banner.css">
+  <style>
+    .tab-bar{display:flex;gap:.5rem;margin-bottom:1.2rem;}
+    .tab-bar button{
+      padding:.55rem 1.1rem;
+      border-radius:10px;
+      border:1px solid #d1d5db;
+      background:#fff;
+      font-size:.9rem;
+      cursor:pointer;
+      font-weight:500;
+      color:#374151;
+      transition:background .15s,color .15s,border-color .15s;
+    }
+    .tab-bar button.active{
+      background:#667eea;
+      color:#fff;
+      border-color:#667eea;
+    }
+    select.time-select{
+      width:100%;
+      padding:.6rem .8rem;
+      border-radius:10px;
+      border:1px solid #d1d5db;
+      font-size:.9rem;
+      background:#fff;
+      margin-bottom:.7rem;
+    }
+    .mat-search{
+      width:100%;
+      box-sizing:border-box;
+      padding:.6rem .8rem;
+      border:1px solid #d1d5db;
+      border-radius:10px;
+      font-size:.9rem;
+      margin-bottom:.6rem;
+    }
+    #materialList{
+      max-height:240px;
+      overflow-y:auto;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      padding:.4rem;
+      background:#f9fafb;
+      margin-bottom:.8rem;
+    }
+    #materialTimePanel label{
+      font-size:.85rem;
+      font-weight:600;
+      color:#374151;
+      display:block;
+      margin-bottom:.3rem;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="logo"><img src="img/image.png" alt="Centre Villar"></div>
+    <nav class="menu">
+      <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+      <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+      <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+      <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="side-navbar">
+    <h3>Panel</h3>
+    <button class="navbtn active" type="button">Inicio</button>
+    <a href="misreservas.html">
+      <button class="navbtn" type="button">Mis reservas</button>
+    </a>
+    <a href="averia-reporte.html">
+      <button class="navbtn" type="button">Reportar avería</button>
+    </a>
+    <a href="perfil.html">
+      <button class="navbtn" type="button">Mi perfil</button>
+    </a>
+    <div class="bottom-actions">
+      <a href="index.html">
+        <button class="logout" type="button">Cerrar sesión</button>
+      </a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="calendar-container">
+
+      <!-- IZQUIERDA: info seleccionada -->
+      <div class="calendar-left">
+        <div class="title">
+          <h2>Hacer una reserva</h2>
+          <p>Selecciona una fecha y rango horario.</p>
+        </div>
+
+        <!-- INFO FECHA/HORA (placeholder inerte; el feedback real vive dentro de cada panel, ver más abajo) -->
+        <div class="selected-info" id="selectedInfoPlaceholder" style="display:none;">
+          Selecciona hora de inicio y fin.
+        </div>
+
+        <!-- INFO MATERIAL (placeholder inerte) -->
+        <div class="selected-info" id="selectedInfoMatPlaceholder" style="display:none;">
+          Selecciona hora de inicio y fin.
+        </div>
+
+      </div>
+
+      <!-- DERECHA: configuración de reserva -->
+      <div class="calendar-right">
+
+        <!-- TABS 1.1/1.3 -->
+        <div class="tab-bar">
+          <button id="tabFecha" class="active" type="button">Por fecha / hora</button>
+          <button id="tabMaterial" type="button">Por material</button>
+        </div>
+
+        <!-- ========== PANEL POR FECHA (1.3) ========== -->
+        <div id="panelFecha">
+
+          <div class="slots-header">
+            <h3>Selecciona fecha y rango</h3>
+          </div>
+
+          <label for="datePicker" style="font-size:.85rem;font-weight:600;color:#374151;display:block;margin-bottom:.3rem;">Fecha</label>
+          <input type="date" id="datePicker" style="width:100%;margin-bottom:.8rem;">
+
+          <label style="font-size:.85rem;font-weight:600;color:#374151;display:block;margin-bottom:.3rem;">Hora inicio</label>
+          <select id="selStartTime" class="time-select">
+            <option value="">-- Selecciona fecha primero --</option>
+          </select>
+
+          <label style="font-size:.85rem;font-weight:600;color:#374151;display:block;margin-bottom:.3rem;">Hora fin</label>
+          <select id="selEndTime" class="time-select">
+            <option value="">-- Selecciona hora inicio --</option>
+          </select>
+
+          <div class="selected-info" id="selectedInfo" style="margin-bottom:.8rem;">
+            Selecciona hora de inicio y fin.
+          </div>
+
+          <button id="btnContinue" class="mini primary" disabled style="width:100%;padding:.9rem;">
+            Hacer reserva
+          </button>
+
+        </div>
+
+        <!-- ========== PANEL POR MATERIAL (1.1) ========== -->
+        <div id="panelMaterial" style="display:none;">
+
+          <div class="slots-header">
+            <h3>Elige el material</h3>
+          </div>
+
+          <input id="materialSearch" class="mat-search" type="text"
+                 placeholder="Buscar material...">
+
+          <div id="materialList">
+            <p style="color:#6b7280;padding:.5rem;font-size:.9rem;">Cargando...</p>
+          </div>
+
+          <!-- Panel de hora (aparece tras seleccionar material) -->
+          <div id="materialTimePanel" style="display:none;">
+
+            <p style="font-size:.85rem;font-weight:600;color:#374151;margin-bottom:.4rem;">
+              Material: <span id="selectedMaterialName" style="color:#667eea;"></span>
+            </p>
+
+            <label>Fecha</label>
+            <input type="date" id="datePickerMat"
+                   style="width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid #d1d5db;margin-bottom:.7rem;">
+
+            <label>Hora inicio</label>
+            <select id="selStartTimeMat" class="time-select">
+              <option value="">-- Hora inicio --</option>
+            </select>
+
+            <label>Hora fin</label>
+            <select id="selEndTimeMat" class="time-select">
+              <option value="">-- Hora fin --</option>
+            </select>
+
+            <div class="selected-info" id="selectedInfoMat" style="margin-bottom:.8rem;">
+              Selecciona hora de inicio y fin.
+            </div>
+
+            <button id="btnContinueMat" class="mini primary" disabled style="width:100%;padding:.9rem;">
+              Hacer reserva
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+</div>
+
+<!-- ========== MODAL RESERVA POR MATERIAL ========== -->
+<div id="modalReservaMat"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
+            align-items:center;justify-content:center;z-index:999;padding:1rem;">
+  <div style="background:#fff;width:min(500px,95%);border-radius:20px;padding:1.6rem;
+              box-shadow:0 20px 50px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto;">
+
+    <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.8rem;">Confirmar reserva</h3>
+
+    <div id="matResumenInfo"
+         style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;
+                padding:.75rem 1rem;margin-bottom:1.1rem;font-size:.9rem;line-height:1.5;"></div>
+
+    <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:.8rem;">
+      <div>
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;">Grupo</label>
+        <input id="matGrupo" type="text" placeholder="Ej: 1DAW, 2SMX..."
+               style="width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #d1d5db;
+                      border-radius:9px;font-size:.88rem;font-family:inherit;outline:none;">
+      </div>
+      <div>
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;">Asignatura</label>
+        <input id="matAsignatura" type="text" placeholder="Ej: Producción audiovisual"
+               style="width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #d1d5db;
+                      border-radius:9px;font-size:.88rem;font-family:inherit;outline:none;">
+      </div>
+      <div>
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;">Profesor responsable</label>
+        <input id="matProfesor" type="text" placeholder="Nombre del profesor"
+               style="width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #d1d5db;
+                      border-radius:9px;font-size:.88rem;font-family:inherit;outline:none;">
+      </div>
+      <div>
+        <label style="font-size:.82rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;">Comentario</label>
+        <textarea id="matComentario" placeholder="Ej: rodaje entrevista exterior"
+                  style="width:100%;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #d1d5db;
+                         border-radius:9px;font-size:.88rem;font-family:inherit;outline:none;
+                         resize:vertical;min-height:60px;"></textarea>
+      </div>
+    </div>
+
+    <div id="matError" style="color:#b91c1c;font-weight:600;margin-bottom:.6rem;"></div>
+
+    <div style="display:flex;gap:.6rem;justify-content:flex-end;">
+      <button type="button" id="btnCancelMatModal" class="mini">Cancelar</button>
+      <button type="button" id="btnConfirmMatModal" class="mini primary">Confirmar reserva</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/banner.js"></script>
+<script>window.__USER_ID__ = window.MOCK.TEACHER.id;</script>
+<script src="js/profe-demo.js"></script>
+</body>
+</html>

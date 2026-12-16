@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Averías de material - Panel de Administración (demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin/averias.css">
+    <link rel="stylesheet" href="../css/admin/gestion.css">
+    <link rel="stylesheet" href="../css/demo-banner.css">
+    <style>
+        .filter-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.8rem;}
+        .filter-row label{font-size:.8rem;font-weight:600;color:#374151;display:block;margin-bottom:.25rem;}
+        .filter-row input,.filter-row select{padding:.45rem .65rem;border:1px solid #d1d5db;border-radius:8px;font-size:.88rem;background:#fff;font-family:inherit;}
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:999;padding:1rem;}
+        .modal-overlay.open{display:flex;}
+        .modal-box{background:#fff;width:min(460px,95%);border-radius:16px;padding:1.8rem;box-shadow:0 20px 50px rgba(0,0,0,.18);}
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo"><img src="../img/image.png" alt="Centre Villar"></div>
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="side-navbar">
+        <h3>Gestion</h3>
+        <a href="usuarios.html"><button class="navbtn" type="button">Usuarios</button></a>
+        <a href="materiales.html"><button class="navbtn" type="button">Material</button></a>
+        <a href="espacios.html"><button class="navbtn" type="button">Espacios</button></a>
+        <a href="reservas.html"><button class="navbtn" type="button">Reservas</button></a>
+        <h3 style="margin-top:1.2rem;">Averias</h3>
+        <a href="averias-material.html"><button class="navbtn active" type="button">Material</button></a>
+        <h3 style="margin-top:1.2rem;">Estadisticas</h3>
+        <a href="estadisticas-material.html"><button class="navbtn" type="button">Material</button></a>
+        <div class="bottom-actions">
+            <a href="../index.html"><button class="navbtn" type="button">Volver al inicio (demo)</button></a>
+            <a href="../index.html"><button class="logout" type="button">Cerrar sesión</button></a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>Averias de material</h2>
+                    <p id="averiasCount">Recepción y seguimiento de incidencias notificadas</p>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-outline" type="button" id="btnExportCsv">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <!-- FILTROS -->
+                <form id="formFiltroAverias">
+                    <div class="filter-row">
+                        <div>
+                            <label>Material</label>
+                            <input name="material" type="text" placeholder="Nombre del material">
+                        </div>
+                        <div>
+                            <label>Estado</label>
+                            <select name="estado">
+                                <option value="">Todos</option>
+                                <option value="gestion">En gestión</option>
+                                <option value="arreglado">Arreglado</option>
+                                <option value="eliminado">Eliminado</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Fecha desde</label>
+                            <input name="fecha_desde" type="date">
+                        </div>
+                        <div>
+                            <label>Fecha hasta</label>
+                            <input name="fecha_hasta" type="date">
+                        </div>
+                        <div style="align-self:flex-end;display:flex;gap:.4rem;">
+                            <button class="btn" type="submit">Filtrar</button>
+                            <button class="btn" type="button" id="btnClearFilter">Limpiar</button>
+                        </div>
+                    </div>
+                </form>
+
+                <section class="card table-card">
+                    <div class="card-head"><h3>Incidencias recibidas</h3></div>
+                    <div class="card-body">
+                        <div style="overflow:auto;">
+                            <table id="table-averias">
+                                <thead>
+                                    <tr>
+                                        <th style="width:4%">ID</th>
+                                        <th style="width:16%">Material</th>
+                                        <th style="width:15%">Reportado por</th>
+                                        <th style="width:30%">Comentario</th>
+                                        <th style="width:12%">Fecha</th>
+                                        <th style="width:10%">Estado</th>
+                                        <th style="width:13%">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAverias">
+                                    <tr><td colspan="7" style="padding:1rem;color:#6b7280;">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL CAMBIAR ESTADO -->
+<div id="modalEstado" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:.5rem;">Actualizar estado</h3>
+        <p style="color:#6b7280;font-size:.9rem;margin-bottom:1rem;">
+            El profesor recibirá una notificación por email.
+        </p>
+        <form id="formEstado">
+            <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:.3rem;">Nuevo estado</label>
+            <select id="selectEstado"
+                    style="width:100%;padding:.55rem .75rem;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem;margin-bottom:.8rem;">
+                <option value="gestion">En gestión</option>
+                <option value="arreglado">Arreglado</option>
+                <option value="eliminado">Eliminado del inventario</option>
+            </select>
+            <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:.3rem;">
+                Comentario (opcional)
+            </label>
+            <textarea id="comentarioAdminInput"
+                      style="width:100%;min-height:70px;padding:.6rem .75rem;border:1px solid #d1d5db;border-radius:10px;
+                             font-family:inherit;font-size:.9rem;resize:vertical;margin-bottom:1rem;"
+                      placeholder="Añade una nota para el profesor..."></textarea>
+            <div style="display:flex;gap:.6rem;justify-content:flex-end;">
+                <button type="button" class="btn" id="btnCancelEstado">Cancelar</button>
+                <button type="submit" class="btn btn-primary"
+                        style="background:#667eea;color:#fff;border:none;padding:.55rem 1.1rem;border-radius:8px;cursor:pointer;font-weight:600;">
+                    Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/mock-data.js"></script>
+<script src="../js/banner.js"></script>
+<script src="../js/admin-averias-material-demo.js"></script>
+</body>
+</html>

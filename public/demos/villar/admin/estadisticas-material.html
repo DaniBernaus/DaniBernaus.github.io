@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Estadísticas de material - Panel de Administración (demo)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin/estadisticas.css">
+    <link rel="stylesheet" href="../css/demo-banner.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo"><img src="../img/image.png" alt="Centre Villar"></div>
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="side-navbar">
+        <h3>Gestion</h3>
+        <a href="usuarios.html"><button class="navbtn" type="button">Usuarios</button></a>
+        <a href="materiales.html"><button class="navbtn" type="button">Material</button></a>
+        <a href="espacios.html"><button class="navbtn" type="button">Espacios</button></a>
+        <a href="reservas.html"><button class="navbtn" type="button">Reservas</button></a>
+        <h3 style="margin-top:1.2rem;">Averias</h3>
+        <a href="averias-material.html"><button class="navbtn" type="button">Material</button></a>
+        <h3 style="margin-top:1.2rem;">Estadisticas</h3>
+        <a href="estadisticas-material.html"><button class="navbtn active" type="button">Material</button></a>
+        <div class="bottom-actions">
+            <a href="../index.html"><button class="navbtn" type="button">Volver al inicio (demo)</button></a>
+            <a href="../index.html"><button class="logout" type="button">Cerrar sesión</button></a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>Estadísticas de material</h2>
+                    <p>Indicadores de uso, disponibilidad e incidencias del inventario de materiales.</p>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-outline" type="button" id="btnExportCsv">Exportar CSV</button>
+                </div>
+            </div>
+
+            <div class="panel-body">
+
+                <!-- KPIs FILA 1: INVENTARIO -->
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Material total</p>
+                        <p class="kpi-value" id="kpiTotalMateriales">—</p>
+                        <p class="kpi-help">Tipos distintos registrados</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Activos</p>
+                        <p class="kpi-value" id="kpiActivos" style="color:#166534;">—</p>
+                        <p class="kpi-help">Disponibles para reservar</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Inactivos / Pausados</p>
+                        <p class="kpi-value" id="kpiInactivos">—</p>
+                        <p class="kpi-help">Fuera de servicio</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Unidades en inventario</p>
+                        <p class="kpi-value" id="kpiUnidades">—</p>
+                        <p class="kpi-help">Stock total acumulado</p>
+                    </article>
+                </div>
+
+                <!-- KPIs FILA 2: RESERVAS Y AVERÍAS -->
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Total reservas</p>
+                        <p class="kpi-value" id="kpiTotalReservas">—</p>
+                        <p class="kpi-help">Histórico completo</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Reservas activas</p>
+                        <p class="kpi-value" id="kpiReservasActivas" style="color:#1d4ed8;">—</p>
+                        <p class="kpi-help">Préstamos en curso</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Averías arregladas</p>
+                        <p class="kpi-value" id="kpiAveriasArregladas" style="color:#166534;">—</p>
+                        <p class="kpi-help" id="kpiAveriasArregladasHelp">De — incidencias totales</p>
+                    </article>
+                    <article class="kpi-card">
+                        <p class="kpi-label">Averías pendientes</p>
+                        <p class="kpi-value" id="kpiAveriasPendientes">—</p>
+                        <p class="kpi-help">Sin resolver todavía</p>
+                    </article>
+                </div>
+
+                <!-- TOP RESERVADOS + ESTADO INVENTARIO -->
+                <div class="stats-layout">
+                    <section class="card chart-card">
+                        <div class="card-head"><h3>Top materiales más reservados</h3></div>
+                        <div class="card-body">
+                            <div class="bar-list" id="barListMateriales"></div>
+                        </div>
+                    </section>
+
+                    <section class="card side-metrics">
+                        <div class="card-head"><h3>Estado del inventario</h3></div>
+                        <div class="card-body">
+                            <ul class="metric-list">
+                                <li><span>Activos</span><strong id="miActivos" style="color:#166534;">—</strong></li>
+                                <li><span>Inactivos / Pausados</span><strong id="miInactivos">—</strong></li>
+                                <li><span>Con averías pendientes</span><strong id="miConAverias">—</strong></li>
+                                <li><span>Sin averías registradas</span><strong id="miSinAverias" style="color:#166534;">—</strong></li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- TOP AVERIADOS + RESUMEN AVERÍAS -->
+                <div class="stats-layout">
+                    <section class="card chart-card">
+                        <div class="card-head"><h3>Top materiales más averiados</h3></div>
+                        <div class="card-body">
+                            <div class="bar-list" id="barListAverias"></div>
+                        </div>
+                    </section>
+
+                    <section class="card side-metrics">
+                        <div class="card-head"><h3>Resumen de averías</h3></div>
+                        <div class="card-body" id="resumenAveriasBody">
+                            <ul class="metric-list">
+                                <li><span>Total incidencias</span><strong id="raTotal">—</strong></li>
+                                <li><span>Arregladas</span><strong id="raArregladas" style="color:#166534;">—</strong></li>
+                                <li><span>Pendientes de resolución</span><strong id="raPendientes">—</strong></li>
+                            </ul>
+                            <div id="raTasaWrap" style="display:none;">
+                                <div class="divider"></div>
+                                <div style="display:flex; align-items:center; gap:0.6rem; margin-top:0.2rem;">
+                                    <div class="bar-track" style="flex:1; height:12px;">
+                                        <div class="bar-fill" id="raTasaBar" style="width:0%; background: linear-gradient(90deg, #4ade80, #22c55e);"></div>
+                                    </div>
+                                    <span id="raTasaLabel" style="font-size:0.8rem; color:#6b7280; white-space:nowrap;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- POR PROFESOR + POR GRUPO/ASIGNATURA -->
+                <div class="stats-layout">
+                    <section class="card chart-card">
+                        <div class="card-head"><h3>Top profesores por reservas</h3></div>
+                        <div class="card-body">
+                            <div class="bar-list" id="barListProfesores"></div>
+                        </div>
+                    </section>
+
+                    <section class="card side-metrics">
+                        <div class="card-head"><h3>Grupos / Asignaturas más activas</h3></div>
+                        <div class="card-body" id="listGrupos"></div>
+                    </section>
+                </div>
+
+                <!-- TABLA DETALLADA POR MATERIAL -->
+                <section class="card table-card">
+                    <div class="card-head"><h3>Estadística detallada por material</h3></div>
+                    <div class="card-body">
+                        <div style="overflow:auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Unidades</th>
+                                        <th>Estado</th>
+                                        <th>Reservas</th>
+                                        <th>Averías totales</th>
+                                        <th>Arregladas</th>
+                                        <th>Pendientes</th>
+                                        <th>Tasa avería</th>
+                                        <th>Última avería</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyMaterialesDetalle">
+                                    <tr><td colspan="9" style="text-align:center; color:#9ca3af; padding:1.5rem;">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-bar" id="paginationDetalle" style="display:none;">
+                            <button class="btn btn-outline" type="button" id="btnPrevDetalle">&larr; Anterior</button>
+                            <span class="pag-info" id="pagInfoDetalle"></span>
+                            <button class="btn btn-outline" type="button" id="btnNextDetalle">Siguiente &rarr;</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/mock-data.js"></script>
+<script src="../js/banner.js"></script>
+<script src="../js/admin-estadisticas-material-demo.js"></script>
+</body>
+</html>

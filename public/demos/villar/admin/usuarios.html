@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <title>Usuarios - Panel de Administración (demo)</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/admin/gestion.css">
+    <link rel="stylesheet" href="../css/demo-banner.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo">
+            <img src="../img/image.png" alt="Centre Villar">
+        </div>
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="side-navbar">
+        <h3>Gestion</h3>
+        <a href="usuarios.html"><button class="navbtn active" type="button">Usuarios</button></a>
+        <a href="materiales.html"><button class="navbtn" type="button">Material</button></a>
+        <a href="espacios.html"><button class="navbtn" type="button">Espacios</button></a>
+        <a href="reservas.html"><button class="navbtn" type="button">Reservas</button></a>
+
+        <h3 style="margin-top: 1.2rem;">Averias</h3>
+        <a href="averias-material.html"><button class="navbtn" type="button">Material</button></a>
+
+        <h3 style="margin-top: 1.2rem;">Estadisticas</h3>
+        <a href="estadisticas-material.html"><button class="navbtn" type="button">Material</button></a>
+
+        <div class="bottom-actions">
+            <a href="../index.html"><button class="navbtn" type="button">Volver al inicio (demo)</button></a>
+            <a href="../index.html"><button class="logout" type="button">Cerrar sesión</button></a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <section class="panel">
+
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>Usuarios</h2>
+                    <p>Gestión de usuarios</p>
+                </div>
+                <div class="toolbar-right"></div>
+            </div>
+
+            <div class="panel-body">
+
+                <!-- SEARCH -->
+                <div class="toolbar">
+                    <form id="formSearchUsuarios">
+                        <div class="search">
+                            <span>Buscar</span>
+                            <input name="nom" id="searchNom" type="text" placeholder="Buscar por nombre">
+                            <button class="btn" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <button class="btn" type="button" id="btnClearFilter">Limpiar filtro</button>
+                </div>
+
+                <!-- USUARIOS -->
+                <div class="view" id="view-usuarios">
+                    <div class="grid">
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Lista de usuarios</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="overflow:auto;">
+                                    <table id="table-usuarios">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Nombre</th>
+                                                <th>Email</th>
+                                                <th>Rol</th>
+                                                <th>Activo</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyUsuarios">
+                                            <tr><td colspan="6" style="padding:1rem;color:#6b7280;">Cargando...</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head">
+                                <h3>Crear usuario</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="formCrearUsuario">
+                                    <div class="form">
+                                        <div>
+                                            <label for="uNombre">Nombre</label>
+                                            <input id="uNombre" name="nom" placeholder="Ej: Albert Villar">
+                                        </div>
+
+                                        <div>
+                                            <label for="uEmail">Email</label>
+                                            <input id="uEmail" name="email" placeholder="Ej: user@centrevillar.com">
+                                        </div>
+
+                                        <div>
+                                            <label for="rol">Rol</label>
+                                            <select id="rol" name="rol">
+                                                <option value="profe">Profesor</option>
+                                                <option value="admin">Admin</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="password">Contraseña</label>
+                                            <input id="password" name="contrasenya" placeholder="Ej: Contrasenya123">
+                                        </div>
+                                    </div>
+
+                                    <div class="divider"></div>
+                                    <button class="btn" type="submit">Crear usuario</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/mock-data.js"></script>
+<script src="../js/banner.js"></script>
+<script src="../js/admin-usuarios-demo.js"></script>
+</body>
+</html>

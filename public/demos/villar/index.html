@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Centre Villar (demo estática)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/demo-banner.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="navbar-container">
+
+        <div class="logo">
+            <img src="img/image.png" alt="Centre Villar">
+        </div>
+
+        <nav class="menu">
+            <a href="https://centrevillar.com/el-centro/" target="_blank" rel="noopener">El Centro</a>
+            <a href="https://centrevillar.com/proyecto-educativo/" target="_blank" rel="noopener">Proyecto Educativo</a>
+            <a href="https://centrevillar.com/secretaria-es/" target="_blank" rel="noopener">Secretaría</a>
+            <a href="https://centrevillar.com/contacto/" target="_blank" rel="noopener">Contacto</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- LOGIN -->
+<div class="login-wrapper">
+    <div class="login-container">
+
+        <!-- AVISO DE DEMO ESTÁTICA (requisito explícito: visible cerca del formulario) -->
+        <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;
+                    padding:.9rem 1rem;margin-bottom:1.4rem;font-size:.82rem;line-height:1.5;color:#3730a3;">
+            <strong style="display:block;margin-bottom:.3rem;color:#312e81;">Esto es una demo estática, sin backend.</strong>
+            GitHub Pages solo puede servir ficheros HTML/CSS/JS, y la aplicación original necesita un
+            servidor PHP (Laravel) + base de datos MySQL para el login, las reservas y los emails reales.
+            Aquí todo funciona con datos de ejemplo en memoria: puedes reservar, modificar y anular
+            libremente, pero nada se guarda de verdad y se reinicia al cerrar la pestaña.
+            <br>
+            <!-- Sustituye esta URL por la de tu repositorio real antes de publicar -->
+            <a href="https://github.com/mlopezdaw2n25/VillarPracticas" target="_blank" rel="noopener"
+               style="color:#4338ca;font-weight:700;">Ver el código fuente completo y funcional en GitHub →</a>
+        </div>
+
+        <h2>Iniciar sesión</h2>
+
+        <form id="loginForm" action="profesor.html">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" name="email" placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="••••••••">
+            </div>
+
+            <button type="submit">Entrar</button>
+
+            <p style="text-align:center;margin-top:1rem;font-size:.88rem;">
+                <a href="javascript:void(0)" id="forgotPasswordLink"
+                   style="color:#667eea;text-decoration:none;">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </p>
+
+        </form>
+
+        <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #eee;text-align:center;">
+            <p style="font-size:.8rem;color:#9ca3af;margin-bottom:.6rem;">¿Quieres ver la otra cara de la app?</p>
+            <a href="admin/usuarios.html"
+               style="display:inline-block;width:100%;box-sizing:border-box;padding:.75rem;
+                      border-radius:8px;border:1px solid #667eea;color:#667eea;
+                      font-size:.92rem;font-weight:600;text-decoration:none;">
+                Ver panel de administración (demo)
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/mock-data.js"></script>
+<script src="js/banner.js"></script>
+<script>
+    // Login puramente visual: cualquier envío (o ninguno) navega al panel del profesor.
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        window.location.href = "profesor.html";
+    });
+
+    document.getElementById("forgotPasswordLink").addEventListener("click", function () {
+        if (window.MOCK && window.MOCK.toast) {
+            window.MOCK.toast("La recuperación de contraseña no está disponible en esta demo estática.");
+        } else {
+            alert("La recuperación de contraseña no está disponible en esta demo estática.");
+        }
+    });
+</script>
+</body>
+</html>
