@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Herramientas · Daniel Bernaus</title>
+    <meta name="description" content="Herramientas gratis de Daniel Bernaus Solé: quitar el fondo de una foto en el navegador y descargar vídeos." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <header class="section-head tools-hub-head">
+          <span class="section-index mono">/tools</span>
+          <h1 data-t="hub.title">Herramientas</h1>
+        </header>
+        <p class="tool-lead" data-t="hub.lead"></p>
+        <div class="tool-cards" id="tool-cards"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/hub.js"></script>
+  </body>
+</html>

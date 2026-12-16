@@ -1,6 +1,6 @@
 # Portafolio de Daniel Bernaus Solé
 
-Web personal de una sola página, en español, catalán e inglés, con un fondo 3D (Three.js) que se mueve al bajar por la página.
+Web personal en español, catalán e inglés, con un fondo 3D (Three.js) que se mueve al bajar por la página, y un apartado de herramientas (`/tools/`).
 
 ## Ponerla en marcha
 
@@ -52,6 +52,35 @@ Avisa si a un idioma le falta un texto, si una imagen no existe o si un enlace n
 
 Si cambias la demo original, vuelve a copiarla aquí y repite esos tres cambios.
 
+## Herramientas (`/tools/`)
+
+Además de la portada, la web tiene un apartado de herramientas con su propio menú:
+
+| Dirección | Qué es | Archivos |
+| --- | --- | --- |
+| `/tools/` | Lista de todas las herramientas | `tools/index.html`, `src/tools/hub.js` |
+| `/tools/fondo/` | Quitar el fondo de una foto, en el navegador | `tools/fondo/index.html`, `src/tools/fondo/` |
+| `/tools/descarga/` | Página de descarga de Bájalo ("Descargar videos.exe") | `tools/descarga/index.html`, `src/tools/descarga.js` |
+
+- `src/tools/list.js`: la lista de herramientas (nombre, texto, icono y dirección en los tres idiomas). La usan el menú de `/tools/` y la sección "Herramientas" de la portada.
+- `src/tools/texts.js`: los textos de las páginas de herramientas, en `es`, `ca` y `en`. El idioma elegido se comparte con la portada.
+- `src/tools/shell.js`: la cabecera (con el mini menú y el idioma) y el pie de todas las páginas de herramientas.
+- `src/tools/tools.css`: el diseño de esas páginas (usa los colores y piezas de `src/style.css`).
+
+**Añadir una herramienta:** crea `tools/<id>/index.html` (copia uno de los que hay) y su JS en `src/tools/`, añádela a `src/tools/list.js` y a `build.rolldownOptions.input` de `vite.config.js`, y pon sus textos en `src/tools/texts.js`. `npm run check` avisa si falta algo de esto.
+
+### Quitar fondo
+
+Todo pasa en el navegador: las fotos no se suben a ningún sitio.
+
+- Modelo: IS-Net general-use (DIS, licencia Apache 2.0), en formato ONNX, el mismo que usa rembg. Se descarga de Hugging Face la primera vez (88 MB en media precisión o 179 MB completo), se comprueba su huella SHA-256 y se guarda en el navegador (Cache API) para las siguientes veces. Direcciones, tamaños y huellas en `src/tools/fondo/model.js`.
+- Motor: ONNX Runtime Web (licencia MIT). Con tarjeta gráfica (WebGPU) tarda unas décimas de segundo por foto; sin ella, con el procesador, unos 10 segundos. Abrir `/tools/fondo/?cpu` fuerza el procesador, para probarlo.
+- `src/tools/fondo/worker.js` hace el trabajo pesado aparte (no se congela la página); `src/tools/fondo/main.js` es la página (arrastrar, pegar, comparar antes/después, fondo transparente, blanco o de color y descargar el PNG a tamaño original).
+
+### Descargar videos.exe
+
+El `.exe` no se guarda en este repositorio: lo hace el repositorio [Runi4/bajalo](https://github.com/Runi4/bajalo) y se publica en sus Releases. `npm run fetch:bajalo` baja el del último Release, comprueba su SHA-256 y lo deja en `public/tools/descarga/` junto con `bajalo.json` (versión, tamaño y huella, que enseña la página). La publicación automática lo hace sola; en local hace falta ejecutarlo una vez para que el botón de descarga funcione con `npm run dev`.
+
 ## Publicar
 
 ```bash
@@ -61,7 +90,7 @@ npm run preview  # para verla antes de subirla
 
 La carpeta `dist/` funciona en cualquier hosting de archivos estáticos (GitHub Pages, Firebase Hosting, Netlify...). Las rutas son relativas, así que también funciona dentro de una subcarpeta.
 
-Para GitHub Pages está preparado `.github/workflows/deploy.yml`: al subir a la rama `main`, compila y publica. En el repositorio hay que ir a **Settings > Pages** y elegir **Source: GitHub Actions**.
+Para GitHub Pages está preparado `.github/workflows/deploy.yml`: al subir a la rama `main`, baja "Descargar videos.exe" (`npm run fetch:bajalo`), comprueba el contenido, compila y publica. Si sale una versión nueva de Bájalo, se vuelve a publicar con "Run workflow". En el repositorio hay que ir a **Settings > Pages** y elegir **Source: GitHub Actions**.
 
 ## Cómo está hecha
 

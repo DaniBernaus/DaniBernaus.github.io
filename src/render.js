@@ -5,6 +5,8 @@ import {
 } from './content.js';
 import { icon } from './icons.js';
 import { pikSurvivorArt } from './pixelArt.js';
+import { TOOLS } from './tools/list.js';
+import { toolCard } from './tools/card.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const externalAttrs = 'target="_blank" rel="noopener noreferrer"';
@@ -27,6 +29,7 @@ export function renderAll(lang, t) {
   renderEducation(lang, t);
   renderSkillGroups(lang);
   renderProjects(lang, t);
+  renderTools(lang, t);
   renderContact();
   renderSocials();
   renderBand(lang);
@@ -166,6 +169,13 @@ function renderProjects(lang, t) {
         ${groups}
       </article>`;
   }).join('');
+}
+
+// Herramientas: tarjetas pequeñas que llevan a /tools/<id>/.
+function renderTools(lang, t) {
+  document.getElementById('tool-cards').innerHTML = TOOLS
+    .map((tool, i) => toolCard(tool, lang, tool.path, t('tools.open')).replace('class="tool-card"', `class="tool-card reveal" style="--d:${i}"`))
+    .join('');
 }
 
 function renderContact() {

@@ -521,6 +521,32 @@ main, .site-footer { position: relative; z-index: 2; }
 .form-note { color: var(--dim); font-size: 0.82rem; text-align: center; }
 
 /* --------------------------------------------------------------------------
+   Herramientas (portada y /tools/)
+   -------------------------------------------------------------------------- */
+.tools-lead { color: var(--soft); max-width: 720px; margin: -24px 0 30px; }
+.tools-all { margin-top: 26px; }
+.tool-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.tool-card {
+  position: relative; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-content: start;
+  padding: 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.tool-card:hover { transform: translateY(-4px); border-color: rgba(52, 211, 153, 0.45); box-shadow: 0 24px 60px -30px rgba(52, 211, 153, 0.45); }
+.tool-card-icon {
+  grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px;
+  background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); color: var(--accent);
+}
+.tool-card-icon svg { width: 24px; height: 24px; }
+.tool-card-body { display: grid; gap: 6px; }
+.tool-card-name { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+.tool-card-tag { justify-self: start; font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.28); color: #a5f3fc; }
+.tool-card-text { color: var(--soft); font-size: 0.95rem; margin-top: 4px; }
+.tool-card-go { grid-column: 2; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+.tool-card-go .icon { transition: transform 0.3s var(--ease); }
+.tool-card:hover .tool-card-go .icon { transform: translateX(4px); }
+
+/* --------------------------------------------------------------------------
    Pie
    -------------------------------------------------------------------------- */
 .site-footer { border-top: 1px solid var(--line); padding: 34px 0; background: rgba(6, 8, 13, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Descargar vídeos · Herramientas de Daniel Bernaus</title>
+    <meta name="description" content="Bájalo: descarga vídeos de YouTube, Instagram Reels, TikTok y X en MP4 o MP3 con un solo .exe para Windows. Gratis y sin anuncios." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="tool-head-icon" data-icon="download"></span>
+          <div>
+            <p class="tool-kicker mono">Bájalo</p>
+            <h1 data-t="descarga.title">Descargar vídeos</h1>
+          </div>
+        </div>
+        <p class="tool-lead" data-t="descarga.lead"></p>
+
+        <section class="get-card">
+          <div class="get-main">
+            <a class="btn btn--primary btn--big" id="get-exe" href="Descargar%20videos.exe" download="Descargar videos.exe">
+              <span class="icon" data-icon="windows"></span><span data-t="descarga.button">Descargar para Windows</span>
+            </a>
+            <div class="get-meta">
+              <p class="mono">Descargar videos.exe</p>
+              <p class="dim"><span data-t="descarga.info"></span><span id="get-version"></span></p>
+            </div>
+          </div>
+          <div class="get-links">
+            <a class="btn btn--ghost btn--sm" href="https://github.com/Runi4/bajalo" target="_blank" rel="noopener noreferrer"><span data-t="descarga.code">Ver el código</span><span class="icon" data-icon="code"></span></a>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/Runi4/bajalo/releases" target="_blank" rel="noopener noreferrer"><span data-t="descarga.releases">Todas las versiones</span><span class="icon" data-icon="external"></span></a>
+          </div>
+          <p class="get-hash" id="get-hash" hidden><span data-t="descarga.hash">Huella SHA-256</span> <code class="mono"></code></p>
+        </section>
+
+        <div class="info-grid">
+          <section class="info-card">
+            <h2 class="mini-title mono" data-t="descarga.howTitle">Cómo se usa</h2>
+            <ol class="steps">
+              <li data-t="descarga.how1"></li>
+              <li data-t="descarga.how2"></li>
+              <li data-t="descarga.how3"></li>
+            </ol>
+          </section>
+          <section class="info-card">
+            <h2 class="mini-title mono" data-t="descarga.whatTitle">Qué hace</h2>
+            <ul class="ticks">
+              <li data-t="descarga.what1"></li>
+              <li data-t="descarga.what2"></li>
+              <li data-t="descarga.what3"></li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="note-card">
+          <span class="icon" data-icon="shield"></span>
+          <div>
+            <h2 data-t="descarga.warnTitle">Si Windows avisa</h2>
+            <p data-t="descarga.warn"></p>
+          </div>
+        </section>
+
+        <section class="shots-row">
+          <h2 class="mini-title mono" data-t="descarga.shots">Capturas</h2>
+          <div class="shots-grid">
+            <figure><img src="../../img/projects/bajalo-inicio.webp" alt="" loading="lazy" decoding="async" data-t-attr="alt:descarga.shot1" /><figcaption class="mono" data-t="descarga.shot1"></figcaption></figure>
+            <figure><img src="../../img/projects/bajalo-descargando.webp" alt="" loading="lazy" decoding="async" data-t-attr="alt:descarga.shot2" /><figcaption class="mono" data-t="descarga.shot2"></figcaption></figure>
+            <figure><img src="../../img/projects/bajalo-lista.webp" alt="" loading="lazy" decoding="async" data-t-attr="alt:descarga.shot3" /><figcaption class="mono" data-t="descarga.shot3"></figcaption></figure>
+          </div>
+        </section>
+
+        <p class="tool-small dim" data-t="descarga.legal"></p>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/descarga.js"></script>
+  </body>
+</html>

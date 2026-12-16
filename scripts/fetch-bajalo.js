@@ -1,5 +1,6 @@
 // Trae "Descargar videos.exe" del último Release de https://github.com/Runi4/bajalo
-// a public/descargar/, comprobando su huella SHA-256 con la que publica ese Release.
+// a public/tools/descarga/, comprobando su huella SHA-256 con la que publica ese Release,
+// y escribe al lado bajalo.json (versión, tamaño y huella) para la página /tools/descarga/.
 // No va en el repositorio (pesa ~90 MB): lo descarga GitHub Actions antes de publicar.
 //
 //   npm run fetch:bajalo
@@ -15,7 +16,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://github.com/Runi4/bajalo/releases/latest/download/';
 const ASSET = 'Descargar.videos.exe'; // GitHub cambia el espacio del nombre por un punto
-const dest = path.join(root, 'public', 'descargar', 'Descargar videos.exe');
+const folder = path.join(root, 'public', 'tools', 'descarga');
+const dest = path.join(folder, 'Descargar videos.exe');
+const infoFile = path.join(folder, 'bajalo.json');
+const shown = 'public/tools/descarga/Descargar videos.exe';
 
 async function get(url) {
   const response = await fetch(url, { headers: { 'User-Agent': 'danibernaus-portfolio' } });
@@ -23,6 +27,22 @@ async function get(url) {
   return response;
 }
 
+// La versión sale de a dónde lleva "latest" (…/releases/download/v1.0.0/…).
+async function latestVersion() {
+  const response = await fetch(`${BASE}${ASSET}.sha256`, { redirect: 'manual', headers: { 'User-Agent': 'danibernaus-portfolio' } });
+  const tag = /\/releases\/download\/([^/]+)\//.exec(response.headers.get('location') || '')?.[1];
+  if (!tag) throw new Error('No se encuentra la última versión de Bájalo.');
+  return decodeURIComponent(tag).replace(/^v/, '');
+}
+
+async function writeInfo(sha256) {
+  const size = (await fsp.stat(dest)).size;
+  const info = { name: 'Descargar videos.exe', version, size, sha256 };
+  await fsp.writeFile(infoFile, `${JSON.stringify(info, null, 2)}\n`);
+  return size;
+}
+
+const version = await latestVersion();
 const sums = await (await get(`${BASE}${ASSET}.sha256`)).text();
 const expected = /\b[a-f0-9]{64}\b/i.exec(sums)?.[0].toLowerCase();
 if (!expected) throw new Error('El Release no trae la huella SHA-256 del .exe.');
@@ -31,12 +51,13 @@ if (!expected) throw new Error('El Release no trae la huella SHA-256 del .exe.')
 if (fs.existsSync(dest)) {
   const current = crypto.createHash('sha256').update(await fsp.readFile(dest)).digest('hex');
   if (current === expected) {
-    console.log(`OK: public/descargar/Descargar videos.exe ya es el último (${expected.slice(0, 12)}...)`);
+    await writeInfo(expected);
+    console.log(`OK: ${shown} ya es el último (v${version}, ${expected.slice(0, 12)}...)`);
     process.exit(0);
   }
 }
 
-await fsp.mkdir(path.dirname(dest), { recursive: true });
+await fsp.mkdir(folder, { recursive: true });
 const temp = `${dest}.download`;
 const hash = crypto.createHash('sha256');
 const response = await get(BASE + ASSET);
@@ -50,5 +71,5 @@ if (actual !== expected) {
   throw new Error(`La huella del .exe no coincide (${actual} y no ${expected}): no se publica.`);
 }
 await fsp.rename(temp, dest);
-const size = (await fsp.stat(dest)).size;
-console.log(`OK: public/descargar/Descargar videos.exe (${(size / 1e6).toFixed(1)} MB, SHA-256 ${actual.slice(0, 12)}...)`);
+const size = await writeInfo(actual);
+console.log(`OK: ${shown} (v${version}, ${(size / 1e6).toFixed(1)} MB, SHA-256 ${actual.slice(0, 12)}...)`);

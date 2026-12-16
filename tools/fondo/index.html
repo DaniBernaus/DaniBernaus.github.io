@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quitar fondo · Herramientas de Daniel Bernaus</title>
+    <meta name="description" content="Quita el fondo de tus fotos gratis y en tu propio navegador, con inteligencia artificial. Las imágenes no salen de tu ordenador." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="tool-head-icon" data-icon="eraser"></span>
+          <div>
+            <h1 data-t="fondo.title">Quitar fondo</h1>
+          </div>
+        </div>
+        <p class="tool-lead" data-t="fondo.lead"></p>
+
+        <section class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="image/*" multiple hidden />
+          <span class="dropzone-icon" data-icon="upload"></span>
+          <p class="dropzone-title" data-t="fondo.drop">Arrastra tus imágenes aquí</p>
+          <p class="dropzone-hint" data-t="fondo.dropHint"></p>
+          <button class="btn btn--primary" type="button" id="pick"><span class="icon" data-icon="image"></span><span data-t="fondo.pick">Elegir imágenes</span></button>
+          <p class="dropzone-over" aria-hidden="true" data-t="fondo.dropNow"></p>
+        </section>
+
+        <div class="model-status" id="model-status" role="status" aria-live="polite">
+          <div class="model-line">
+            <span class="model-dot" aria-hidden="true"></span>
+            <p id="model-text"></p>
+            <span class="backend-chip mono" id="backend" hidden></span>
+            <button class="btn btn--ghost btn--sm" type="button" id="retry" hidden><span data-t="fondo.retry">Reintentar</span></button>
+          </div>
+          <div class="bar" id="model-bar" hidden><span></span></div>
+          <p class="model-slow" id="model-slow" data-t="fondo.slow" hidden></p>
+        </div>
+
+        <div class="results-head" id="results-head" hidden>
+          <button class="btn btn--ghost btn--sm" type="button" id="clear"><span data-t="fondo.clear">Quitar todas</span><span class="icon" data-icon="close"></span></button>
+        </div>
+        <ul class="results" id="results"></ul>
+
+        <div class="tool-foot">
+          <p class="tool-small"><span class="icon" data-icon="shield"></span><span data-t="fondo.privacy"></span></p>
+          <p class="tool-credits" id="credits"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/fondo/main.js"></script>
+  </body>
+</html>

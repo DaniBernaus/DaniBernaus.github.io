@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS, UI, EXPERIENCE, EDUCATION, SPOKEN, SKILL_GROUPS, SPHERE_EXTRA, PROJECTS, STATS, MONTHS } from '../src/content.js';
+import { TOOLS } from '../src/tools/list.js';
+import { TEXTS } from '../src/tools/texts.js';
+import { icon } from '../src/icons.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
@@ -77,10 +80,34 @@ PROJECTS.forEach((p) => {
   });
 });
 
+// Herramientas (/tools/): textos en los tres idiomas, su página y su icono.
+const placeholders = (text) => [...String(text).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
+const toolKeys = Object.keys(TEXTS.es);
+for (const lang of LANGS) {
+  const keys = Object.keys(TEXTS[lang] || {});
+  toolKeys.filter((k) => !keys.includes(k)).forEach((k) => fail(`TEXTS.${lang}: falta "${k}"`));
+  keys.filter((k) => !toolKeys.includes(k)).forEach((k) => fail(`TEXTS.${lang}: sobra "${k}"`));
+  keys.filter((k) => toolKeys.includes(k) && placeholders(TEXTS[lang][k]) !== placeholders(TEXTS.es[k]))
+    .forEach((k) => fail(`TEXTS.${lang}.${k}: no tiene los mismos {huecos} que en español`));
+}
+const ids = new Set();
+TOOLS.forEach((tool) => {
+  if (ids.has(tool.id)) fail(`TOOLS: "${tool.id}" está repetida`);
+  ids.add(tool.id);
+  ['name', 'short', 'summary', 'tag'].forEach((field) => checkText(tool[field], `TOOLS.${tool.id}.${field}`));
+  if (!icon(tool.icon)) fail(`TOOLS.${tool.id}: no existe el icono "${tool.icon}"`);
+  if (!/^tools\/[a-z0-9-]+\/$/.test(tool.path)) fail(`TOOLS.${tool.id}: path tiene que ser tools/<carpeta>/`);
+  else if (!fs.existsSync(path.join(root, tool.path, 'index.html'))) fail(`TOOLS.${tool.id}: no existe ${tool.path}index.html`);
+});
+const viteConfig = fs.readFileSync(path.join(root, 'vite.config.js'), 'utf8');
+TOOLS.forEach((tool) => {
+  if (!viteConfig.includes(`'./${tool.path}index.html'`)) fail(`vite.config.js: falta la página ./${tool.path}index.html`);
+});
+
 if (!fs.existsSync(path.join(root, 'public/img/profile.webp'))) fail('Falta public/img/profile.webp');
 
 if (problems.length) {
   console.error(`Hay ${problems.length} problemas:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`OK: contenido completo en ${LANGS.join(', ')} (${base.length} textos, ${PROJECTS.length} proyectos).`);
+console.log(`OK: contenido completo en ${LANGS.join(', ')} (${base.length} textos, ${PROJECTS.length} proyectos, ${TOOLS.length} herramientas con ${toolKeys.length} textos).`);
