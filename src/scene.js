@@ -75,6 +75,25 @@ export function startScene(canvas, anchor) {
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
+  // --- Ayudas: punto de la pantalla (px) → punto del mundo en el plano z ---
+  const ndc = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  function screenToWorld(px, py, z, out) {
+    ndc.set((px / window.innerWidth) * 2 - 1, -(py / window.innerHeight) * 2 + 1, 0.5).unproject(camera);
+    dir.copy(ndc).sub(camera.position).normalize();
+    const t = (z - camera.position.z) / dir.z;
+    return out.copy(camera.position).addScaledVector(dir, t);
+  }
+  // Mundo por píxel a la distancia de la cámara (para escalar el chip).
+  function worldPerPixel(z) {
+    const dist = camera.position.z - z;
+    return (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist) / window.innerHeight;
+  }
+
+  // Antes de resize(): con "movimiento reducido", resize() dibuja un fotograma nada más
+  // empezar y ese dibujo usa estas variables (si no, "Cannot access ... before initialization").
+  const tmp = new THREE.Vector3();
+
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -94,23 +113,6 @@ export function startScene(canvas, anchor) {
     if (running) requestAnimationFrame(loop);
   });
   if (reduced) window.addEventListener('scroll', () => renderFrame(0), { passive: true });
-
-  // --- Ayudas: punto de la pantalla (px) → punto del mundo en el plano z ---
-  const ndc = new THREE.Vector3();
-  const dir = new THREE.Vector3();
-  function screenToWorld(px, py, z, out) {
-    ndc.set((px / window.innerWidth) * 2 - 1, -(py / window.innerHeight) * 2 + 1, 0.5).unproject(camera);
-    dir.copy(ndc).sub(camera.position).normalize();
-    const t = (z - camera.position.z) / dir.z;
-    return out.copy(camera.position).addScaledVector(dir, t);
-  }
-  // Mundo por píxel a la distancia de la cámara (para escalar el chip).
-  function worldPerPixel(z) {
-    const dist = camera.position.z - z;
-    return (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist) / window.innerHeight;
-  }
-
-  const tmp = new THREE.Vector3();
 
   function renderFrame(dt) {
     const animate = !reduced;
