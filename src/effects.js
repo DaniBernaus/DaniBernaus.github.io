@@ -219,11 +219,22 @@ export function splitName() {
 // ---------------------------------------------------------------------------
 // Esfera 3D de habilidades (palabras en una esfera que gira; se puede arrastrar)
 // ---------------------------------------------------------------------------
+// Giro en reposo (por fotograma) y cuánto gira por cada píxel arrastrado.
+const IDLE_X = 0.0016;
+const IDLE_Y = 0.0042;
+const DRAG_SPEED = 0.004;
+
 export function createSphere(el) {
   let items = [];
-  let rotX = 0.0016;
-  let rotY = 0.0042;
+  // Giro de cada fotograma: rotY > 0 lleva lo de delante a la derecha y rotX > 0, hacia abajo
+  // (igual que el ratón). En reposo, hacia la izquierda y hacia arriba.
+  let idleX = -IDLE_X;
+  let idleY = -IDLE_Y;
+  let rotX = idleX;
+  let rotY = idleY;
   let drag = null;
+  const moved = { x: 0, y: 0 }; // lo arrastrado desde el último fotograma
+  const speed = { x: 0, y: 0 }; // velocidad del arrastre, para que siga girando al soltar
   let visible = false;
   let raf = 0;
 
@@ -242,13 +253,14 @@ export function createSphere(el) {
     place();
   }
 
+  // En pantalla x va a la derecha, y hacia abajo y z hacia quien mira (z = 1 es lo de delante).
   function rotate(ax, ay) {
     const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
     for (const p of items) {
-      const x1 = p.x * cy - p.z * sy;
-      const z1 = p.x * sy + p.z * cy;
-      const y2 = p.y * cx - z1 * sx;
-      const z2 = p.y * sx + z1 * cx;
+      const x1 = p.x * cy + p.z * sy;
+      const z1 = p.z * cy - p.x * sy;
+      const y2 = p.y * cx + z1 * sx;
+      const z2 = z1 * cx - p.y * sx;
       p.x = x1; p.y = y2; p.z = z2;
     }
   }
@@ -267,9 +279,16 @@ export function createSphere(el) {
   function frame() {
     raf = 0;
     if (!visible) return;
-    if (!drag) {
-      rotX += (0.0016 - rotX) * 0.02;
-      rotY += (0.0042 - rotY) * 0.02;
+    if (drag) {
+      // Gira justo lo arrastrado: con el ratón quieto, la esfera también se queda quieta.
+      rotX = moved.y * DRAG_SPEED;
+      rotY = moved.x * DRAG_SPEED;
+      moved.x = moved.y = 0;
+      speed.x = speed.x * 0.6 + rotY * 0.4;
+      speed.y = speed.y * 0.6 + rotX * 0.4;
+    } else {
+      rotX += (idleX - rotX) * 0.02;
+      rotY += (idleY - rotY) * 0.02;
     }
     rotate(rotX, rotY);
     place();
@@ -284,16 +303,26 @@ export function createSphere(el) {
 
     el.addEventListener('pointerdown', (e) => {
       drag = { x: e.clientX, y: e.clientY };
+      moved.x = moved.y = speed.x = speed.y = 0;
       el.setPointerCapture(e.pointerId);
       el.classList.add('is-dragging');
     });
     el.addEventListener('pointermove', (e) => {
       if (!drag) return;
-      rotY = (e.clientX - drag.x) * 0.004;
-      rotX = -(e.clientY - drag.y) * 0.004;
+      moved.x += e.clientX - drag.x;
+      moved.y += e.clientY - drag.y;
       drag = { x: e.clientX, y: e.clientY };
     });
-    const end = () => { drag = null; el.classList.remove('is-dragging'); };
+    const end = () => {
+      if (!drag) return;
+      drag = null;
+      el.classList.remove('is-dragging');
+      // Al soltar sigue con el impulso del arrastre y luego gira solo hacia ese mismo lado.
+      rotY = speed.x;
+      rotX = speed.y;
+      if (Math.abs(speed.x) > 0.001) idleY = Math.sign(speed.x) * IDLE_Y;
+      if (Math.abs(speed.y) > 0.001) idleX = Math.sign(speed.y) * IDLE_X;
+    };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
   }
