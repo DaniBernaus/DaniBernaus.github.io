@@ -30,6 +30,19 @@ export const TOOLS = [
     tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
   },
   {
+    id: 'convertir',
+    path: 'tools/convertir/',
+    icon: 'convert',
+    name: { es: 'Convertir imágenes', ca: 'Convertir imatges', en: 'Image converter' },
+    short: { es: 'Convertir', ca: 'Convertir', en: 'Convert' },
+    summary: {
+      es: 'Pasa tus imágenes a otro formato: JPG, PNG, WebP, AVIF, GIF, BMP, ICO o TIFF, también desde SVG. Muchas a la vez y sin subirlas a ningún sitio.',
+      ca: 'Passa les teves imatges a un altre format: JPG, PNG, WebP, AVIF, GIF, BMP, ICO o TIFF, també des de SVG. Moltes alhora i sense pujar-les enlloc.',
+      en: 'Turn your images into another format: JPG, PNG, WebP, AVIF, GIF, BMP, ICO or TIFF, SVG included. Many at once, without uploading them anywhere.',
+    },
+    tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
+  },
+  {
     id: 'descarga',
     path: 'tools/descarga/',
     icon: 'download',

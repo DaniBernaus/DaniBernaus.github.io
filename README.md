@@ -61,6 +61,7 @@ Además de la portada, la web tiene un apartado de herramientas con su propio me
 | `/tools/` | Lista de todas las herramientas | `tools/index.html`, `src/tools/hub.js` |
 | `/tools/fondo/` | Quitar el fondo de una foto, en el navegador | `tools/fondo/index.html`, `src/tools/fondo/` |
 | `/tools/comprimir/` | Comprimir imágenes (y cambiar su tamaño), en el navegador | `tools/comprimir/index.html`, `src/tools/comprimir/` |
+| `/tools/convertir/` | Convertir imágenes de un formato a otro, en el navegador | `tools/convertir/index.html`, `src/tools/convertir/` |
 | `/tools/descarga/` | Página de descarga de Bájalo ("Descargar videos.exe") | `tools/descarga/index.html`, `src/tools/descarga.js` |
 
 - `src/tools/list.js`: la lista de herramientas (nombre, texto, icono y dirección en los tres idiomas). La usan el menú de `/tools/` y la sección "Herramientas" de la portada.
@@ -84,9 +85,25 @@ También todo en el navegador, sin subir nada.
 
 - Codificadores de [Squoosh](https://github.com/GoogleChromeLabs/squoosh) en WebAssembly, vía [jSquash](https://github.com/jamsinclair/jSquash) (licencia Apache 2.0): MozJPEG (JPG), libwebp (WebP), libavif (AVIF) y Oxipng (PNG sin pérdida). Cada uno se descarga solo la primera vez que se usa (AVIF, unos 3,5 MB; los demás, menos de 400 KB).
 - Ajustes para todas las imágenes: formato (mantener, JPG, WebP, AVIF o PNG), calidad (1-100; AVIF usa una escala equivalente) y tamaño máximo del lado más largo. Se guardan en el navegador.
-- `src/tools/comprimir/worker.js`: abre la imagen, la reduce si hace falta y la codifica. `main.js` usa hasta 3 a la vez y, si cambian los ajustes, para los que iban con los de antes.
+- `src/tools/comprimir/worker.js`: abre la imagen, la reduce si hace falta y la codifica.
 - Si al mantener el formato la comprimida pesa más que el original (y no se ha cambiado el tamaño), se queda el original.
-- `viewer.js`: comparar original y comprimida con una línea, zoom (botones, doble clic, Ctrl + rueda, pellizcar) y arrastrar para moverse. `zip.js`: el .zip de "Descargar todas" (sin dependencias).
+- Lo que comparte con "Convertir imágenes" está en `src/tools/images/` (ver abajo).
+
+### Convertir imágenes
+
+También todo en el navegador, sin subir nada.
+
+- Abre lo que sepa abrir el navegador (JPG, PNG, WebP, AVIF, GIF, BMP, ICO...), TIFF con [UTIF.js](https://github.com/photopea/UTIF.js) y SVG (se pasa a píxeles en la página, `svg.js`: los trabajadores no pueden abrirlo; al elegir un tamaño se agranda sin perder calidad). HEIC solo donde el navegador lo abre (Safari); en los demás, un mensaje que lo explica.
+- Guarda en PNG, JPG, WebP (también sin pérdida) y AVIF con los codificadores de jSquash; GIF con [gifenc](https://github.com/mattdesl/gifenc) (256 colores, con tramado Floyd-Steinberg opcional); BMP (24 bits, o 32 con transparencia), ICO (16 a 256 px, cada tamaño en PNG RGBA) y TIFF (Deflate con [pako](https://github.com/nodeca/pako)), escritos en `src/tools/convertir/formats.js`.
+- Ajustes para todas las imágenes: formato, calidad (JPG, WebP y AVIF), sin pérdida (WebP), tramado (GIF), color de fondo (JPG) y tamaño máximo. Se guardan en el navegador.
+- Los TIFF no se ven en el navegador: el trabajador devuelve una copia en PNG para la miniatura y el visor.
+- Probado que Windows abre lo que sale (BMP, GIF, ICO, TIFF, WebP...) y que abre los TIFF que hace Windows (LZW, Deflate y sin comprimir).
+
+### Lo que comparten Comprimir y Convertir (`src/tools/images/`)
+
+- `batch.js`: la cola (hasta 3 trabajadores a la vez; si cambian los ajustes, para los que iban con los de antes), la lista con miniaturas, el resumen, el visor y las descargas. Cada herramienta pone lo suyo (qué se manda al trabajador, qué se enseña).
+- `viewer.js`: comparar original y resultado con una línea, zoom (botones, doble clic, Ctrl + rueda, pellizcar) y arrastrar para moverse. `zip.js`: el .zip de "Descargar todas" (sin dependencias). `files.js`: elegir, arrastrar, pegar y guardar.
+- `pixels.js` y `encoders.js` (para los trabajadores): reducir con buena calidad, transparencia y los codificadores de jSquash.
 
 ### Descargar videos.exe
 

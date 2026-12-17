@@ -1,5 +1,5 @@
 // ZIP sencillo para "Descargar todas": guarda los archivos tal cual (sin volver a
-// comprimir: JPG, WebP, AVIF y PNG ya lo están). Nombres en UTF-8.
+// comprimir: las imágenes casi siempre ya lo están). Nombres en UTF-8.
 // files: [{ name, blob }] → Blob del .zip
 
 const CRC_TABLE = (() => {

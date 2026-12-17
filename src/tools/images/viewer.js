@@ -1,7 +1,7 @@
-// Visor de /tools/comprimir/: el original a la izquierda de la línea y la
-// comprimida a la derecha, con zoom (botones, Ctrl + rueda, pellizcar, doble
+// Visor de /tools/comprimir/ y /tools/convertir/: el original a la izquierda de
+// la línea y el resultado a la derecha, con zoom (botones, Ctrl + rueda, pellizcar, doble
 // clic) y arrastrar para moverse. Las dos imágenes se ven del mismo tamaño
-// (el de la comprimida), así se pueden comparar píxel a píxel.
+// (el del resultado), así se pueden comparar píxel a píxel.
 
 import { icon } from '../../icons.js';
 

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convertir imágenes · Herramientas de Daniel Bernaus</title>
+    <meta name="description" content="Convierte imágenes gratis entre JPG, PNG, WebP, AVIF, GIF, BMP, ICO, TIFF y SVG en tu propio navegador: de WebP a PNG, de PNG a JPG, de SVG a PNG... Muchas a la vez y sin subirlas a ningún sitio." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="tool-head-icon" data-icon="convert"></span>
+          <div>
+            <h1 data-t="convertir.title">Convertir imágenes</h1>
+          </div>
+        </div>
+        <p class="tool-lead" data-t="convertir.lead"></p>
+
+        <section class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="image/*,.heic,.heif,.tif,.tiff,.ico,.svg" multiple hidden />
+          <span class="dropzone-icon" data-icon="upload"></span>
+          <p class="dropzone-title" data-t="convertir.drop">Arrastra tus imágenes aquí</p>
+          <p class="dropzone-hint" data-t="convertir.dropHint"></p>
+          <button class="btn btn--primary" type="button" id="pick"><span class="icon" data-icon="image"></span><span data-t="convertir.pick">Elegir imágenes</span></button>
+          <p class="dropzone-over" aria-hidden="true" data-t="convertir.dropNow"></p>
+        </section>
+
+        <section class="cz-settings" aria-labelledby="cz-settings-title">
+          <h2 class="mini-title mono" id="cz-settings-title" data-t="convertir.settings">Ajustes</h2>
+          <div class="cz-settings-grid">
+            <div class="cz-group">
+              <p class="cz-label" id="format-label" data-t="convertir.format">Convertir a</p>
+              <div class="cz-pills" id="format" role="radiogroup" aria-labelledby="format-label">
+                <button type="button" role="radio" data-value="png">PNG</button>
+                <button type="button" role="radio" data-value="jpeg">JPG</button>
+                <button type="button" role="radio" data-value="webp">WebP</button>
+                <button type="button" role="radio" data-value="avif">AVIF</button>
+                <button type="button" role="radio" data-value="gif">GIF</button>
+                <button type="button" role="radio" data-value="bmp">BMP</button>
+                <button type="button" role="radio" data-value="ico">ICO</button>
+                <button type="button" role="radio" data-value="tiff">TIFF</button>
+              </div>
+              <p class="cz-help" id="format-help"></p>
+            </div>
+            <div class="cz-group">
+              <p class="cz-label" data-t="convertir.options">Opciones</p>
+              <div class="cv-option" id="quality-wrap">
+                <label class="cz-label cz-label--sub" for="quality"><span data-t="convertir.quality">Calidad</span> <output class="cz-value mono" id="quality-value" for="quality">90</output></label>
+                <input class="cz-range" type="range" id="quality" min="1" max="100" step="1" value="90" />
+                <div class="cz-scale"><span data-t="convertir.lighter">Más ligera</span><span data-t="convertir.better">Más calidad</span></div>
+                <p class="cz-help" id="quality-help"></p>
+              </div>
+              <label class="cv-check" id="lossless-wrap">
+                <input type="checkbox" id="lossless" />
+                <span class="cv-box" aria-hidden="true"></span>
+                <span class="cv-text"><span class="cv-title" data-t="convertir.lossless">Sin pérdida</span><span class="cz-help" data-t="convertir.losslessHelp"></span></span>
+              </label>
+              <label class="cv-check" id="dither-wrap">
+                <input type="checkbox" id="dither" />
+                <span class="cv-box" aria-hidden="true"></span>
+                <span class="cv-text"><span class="cv-title" data-t="convertir.dither">Tramado</span><span class="cz-help" data-t="convertir.ditherHelp"></span></span>
+              </label>
+              <div class="cv-option" id="background-wrap">
+                <label class="cv-color">
+                  <input type="color" id="background" value="#ffffff" />
+                  <span class="swatch" id="background-swatch" aria-hidden="true"></span>
+                  <span class="cv-text"><span class="cv-title" data-t="convertir.background">Color de fondo</span> <span class="mono cv-hex" id="background-value">#FFFFFF</span></span>
+                </label>
+                <p class="cz-help" data-t="convertir.backgroundHelp"></p>
+              </div>
+              <p class="cz-help" id="options-none"></p>
+            </div>
+            <div class="cz-group" id="size-group">
+              <p class="cz-label" id="size-label" data-t="convertir.size">Tamaño máximo</p>
+              <div class="cz-pills" id="size" role="radiogroup" aria-labelledby="size-label">
+                <button type="button" role="radio" data-value="0">Original</button>
+                <button type="button" role="radio" data-value="4096">4096 px</button>
+                <button type="button" role="radio" data-value="2048">2048 px</button>
+                <button type="button" role="radio" data-value="1024">1024 px</button>
+                <button type="button" role="radio" data-value="512">512 px</button>
+                <button type="button" role="radio" data-value="256">256 px</button>
+              </div>
+              <p class="cz-help" id="size-help"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cz-results" id="results" hidden>
+          <div class="cz-summary">
+            <p class="cz-total" id="total" role="status" aria-live="polite"></p>
+            <div class="cz-actions">
+              <button class="btn btn--primary btn--sm" type="button" id="download-all"><span class="icon" data-icon="archive"></span><span id="download-all-label"></span></button>
+              <button class="btn btn--ghost btn--sm" type="button" id="clear"><span data-t="convertir.clear">Quitar todas</span><span class="icon" data-icon="close"></span></button>
+            </div>
+          </div>
+          <div class="cz-grid">
+            <div class="viewer" id="viewer"></div>
+            <ul class="cz-list" id="list"></ul>
+          </div>
+        </section>
+
+        <div class="tool-foot">
+          <p class="tool-small"><span class="icon" data-icon="shield"></span><span data-t="convertir.privacy"></span></p>
+          <p class="tool-credits" id="credits"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/convertir/main.js"></script>
+  </body>
+</html>

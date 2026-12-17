@@ -35,6 +35,7 @@ const ICONS = {
   upload: stroke('<path d="M12 16V4M7 8.5l5-5 5 5M5 19.5h14"/>'),
   image: stroke('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15.5-5-5L5 20"/>'),
   shield: stroke('<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/>'),
+  convert: stroke('<path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/>'),
   compress: stroke('<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'),
   zoomIn: stroke('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/>'),
   zoomOut: stroke('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/>'),
