@@ -618,7 +618,9 @@ export const PROJECTS = [
       { src: 'img/projects/fct-usuaris.webp', caption: { es: 'Usuarios y roles', ca: 'Usuaris i rols', en: 'Users and roles' } },
     ],
     tags: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Blade', 'Tailwind CSS', 'Eloquent', 'Git'],
-    links: [],
+    links: [
+      { kind: 'demo', url: 'demos/fct/index.html' },
+    ],
   },
   {
     id: 'bajalo',

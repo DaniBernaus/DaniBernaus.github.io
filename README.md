@@ -52,6 +52,21 @@ Avisa si a un idioma le falta un texto, si una imagen no existe o si un enlace n
 
 Si cambias la demo original, vuelve a copiarla aquí y repite esos tres cambios.
 
+### Demo de Gestió FCT
+
+`public/demos/fct/` es la app de Gestió FCT pasada a una página sin servidor (botón "Probar la demo" del proyecto). Cada pantalla es su vista Blade pasada a JavaScript, con el mismo HTML y las mismas clases de Tailwind, y lo que hacían Laravel y MySQL lo hace el navegador:
+
+- `js/data.js`: las tablas con los datos de los seeders, las reglas y los mensajes de validación de los Form Requests y el número de acuerdo automático. Todo se guarda en `sessionStorage`: se borra al cerrar la pestaña o con "Reiniciar dades" de la franja de arriba.
+- `js/app.js`: las pantallas (dashboard, alumnos, ciclos, acuerdos con sus sesiones y usuarios) y las acciones de crear, editar y eliminar, con los mismos avisos que la app.
+- `index.html`: el inicio de sesión. Se entra con cualquier correo y cualquier contraseña, como administradora.
+- `css/app.css`: el Tailwind ya generado (la app original lo carga del CDN). Si cambias el HTML o el JS de la demo, vuelve a generarlo desde la raíz del portafolio:
+
+  ```
+  npx tailwindcss@3 -c scripts/fct-demo/tailwind.config.cjs -i scripts/fct-demo/input.css -o public/demos/fct/css/app.css --minify
+  ```
+
+  Tailwind solo encuentra las clases escritas enteras en el código (no las que se montan a trozos, como `'bg-' + color + '-600'`).
+
 Los proyectos no tienen botón "Ver el código": el portafolio solo enseña el resultado (jugar, la web, la demo o la descarga).
 
 ## Herramientas (`/tools/`)

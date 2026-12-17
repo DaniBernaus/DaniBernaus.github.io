@@ -1,0 +1,56 @@
+/* ============================================================
+   BANNER.CSS — franja "això és una demo" de dalt de tot
+   (la posa js/banner.js com a primer fill de <body>).
+   ============================================================ */
+
+#demo-static-banner {
+  background: #111827;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: .82rem;
+  line-height: 1.4;
+  padding: .55rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem .9rem;
+  text-align: center;
+  position: relative;
+  z-index: 1000;
+  border-bottom: 1px solid #1f2937;
+  flex-shrink: 0;
+}
+
+#demo-static-banner strong { font-weight: 700; color: #fff; }
+
+#demo-static-banner a {
+  color: #6ee7b7;
+  text-decoration: underline;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#demo-static-banner a:hover { color: #a7f3d0; }
+
+#demo-static-banner .demo-sep { color: #4b5563; }
+
+#demo-static-banner button {
+  background: transparent;
+  border: 1px solid #4b5563;
+  color: #e5e7eb;
+  padding: .25rem .65rem;
+  border-radius: 7px;
+  font-size: .78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+#demo-static-banner button:hover { background: #1f2937; border-color: #6b7280; }
+
+/* A la pantalla d'accés la franja va a dalt i no dins del centrat. */
+body.with-banner-top #demo-static-banner { position: fixed; top: 0; left: 0; right: 0; }
+
+@media (max-width: 640px) {
+  #demo-static-banner { font-size: .74rem; padding: .5rem .6rem; gap: .35rem .6rem; }
+}
