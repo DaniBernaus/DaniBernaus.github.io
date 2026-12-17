@@ -9,7 +9,7 @@ import { startShell } from '../shell.js';
 import { onLanguage, t, formatBytes, formatNumber } from '../i18n.js';
 import { fillIcons } from '../../icons.js';
 import { createBatch } from '../images/batch.js';
-import { baseName, extOf, radioGroup } from '../images/files.js';
+import { baseName, extOf, radioGroup } from '../files.js';
 
 const FORMATS = ['original', 'jpeg', 'webp', 'avif', 'png'];
 const SIZES = [0, 3840, 2560, 1920, 1280, 800];

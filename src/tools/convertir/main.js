@@ -9,7 +9,7 @@ import { onLanguage, t, formatBytes, formatNumber } from '../i18n.js';
 import { fillIcons } from '../../icons.js';
 import { createBatch } from '../images/batch.js';
 import { limit } from '../images/pixels.js';
-import { baseName, extOf, radioGroup } from '../images/files.js';
+import { baseName, extOf, radioGroup } from '../files.js';
 import { rasterSvg } from './svg.js';
 
 const FORMATS = ['png', 'jpeg', 'webp', 'avif', 'gif', 'bmp', 'ico', 'tiff'];

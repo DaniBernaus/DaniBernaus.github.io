@@ -1,5 +1,5 @@
-// Archivos en las páginas de imágenes de /tools/: elegir, arrastrar, pegar y
-// guardar.
+// Archivos en las páginas de /tools/ (imágenes y audio): elegir, arrastrar,
+// pegar y guardar.
 
 export function save(blob, name) {
   const url = URL.createObjectURL(blob);

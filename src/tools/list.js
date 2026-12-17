@@ -43,6 +43,19 @@ export const TOOLS = [
     tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
   },
   {
+    id: 'transcribir',
+    path: 'tools/transcribir/',
+    icon: 'transcribe',
+    name: { es: 'Transcribir audio', ca: 'Transcriure àudio', en: 'Transcribe audio' },
+    short: { es: 'Transcribir', ca: 'Transcriure', en: 'Transcribe' },
+    summary: {
+      es: 'Pasa a texto audios y vídeos con inteligencia artificial (Whisper), con marcas de tiempo y subtítulos SRT y VTT. En tu navegador: el audio no sale de tu ordenador.',
+      ca: "Passa a text àudios i vídeos amb intel·ligència artificial (Whisper), amb marques de temps i subtítols SRT i VTT. Al teu navegador: l'àudio no surt del teu ordinador.",
+      en: 'Turn audio and video into text with AI (Whisper), with timestamps and SRT and VTT subtitles. In your browser: your audio never leaves your computer.',
+    },
+    tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
+  },
+  {
     id: 'descarga',
     path: 'tools/descarga/',
     icon: 'download',

@@ -62,12 +62,14 @@ Además de la portada, la web tiene un apartado de herramientas con su propio me
 | `/tools/fondo/` | Quitar el fondo de una foto, en el navegador | `tools/fondo/index.html`, `src/tools/fondo/` |
 | `/tools/comprimir/` | Comprimir imágenes (y cambiar su tamaño), en el navegador | `tools/comprimir/index.html`, `src/tools/comprimir/` |
 | `/tools/convertir/` | Convertir imágenes de un formato a otro, en el navegador | `tools/convertir/index.html`, `src/tools/convertir/` |
+| `/tools/transcribir/` | Pasar a texto un audio o un vídeo (con marcas de tiempo y subtítulos), en el navegador | `tools/transcribir/index.html`, `src/tools/transcribir/` |
 | `/tools/descarga/` | Página de descarga de Bájalo ("Descargar videos.exe") | `tools/descarga/index.html`, `src/tools/descarga.js` |
 
 - `src/tools/list.js`: la lista de herramientas (nombre, texto, icono y dirección en los tres idiomas). La usan el menú de `/tools/` y la sección "Herramientas" de la portada.
 - `src/tools/texts.js`: los textos de las páginas de herramientas, en `es`, `ca` y `en`. El idioma elegido se comparte con la portada.
 - `src/tools/shell.js`: la cabecera (con el mini menú y el idioma) y el pie de todas las páginas de herramientas.
 - `src/tools/tools.css`: el diseño de esas páginas (usa los colores y piezas de `src/style.css`).
+- `src/tools/files.js`: elegir, arrastrar, pegar y guardar archivos (lo usan Comprimir, Convertir y Transcribir).
 
 **Añadir una herramienta:** crea `tools/<id>/index.html` (copia uno de los que hay) y su JS en `src/tools/`, añádela a `src/tools/list.js` y a `build.rolldownOptions.input` de `vite.config.js`, y pon sus textos en `src/tools/texts.js`. `npm run check` avisa si falta algo de esto.
 
@@ -102,8 +104,31 @@ También todo en el navegador, sin subir nada.
 ### Lo que comparten Comprimir y Convertir (`src/tools/images/`)
 
 - `batch.js`: la cola (hasta 3 trabajadores a la vez; si cambian los ajustes, para los que iban con los de antes), la lista con miniaturas, el resumen, el visor y las descargas. Cada herramienta pone lo suyo (qué se manda al trabajador, qué se enseña).
-- `viewer.js`: comparar original y resultado con una línea, zoom (botones, doble clic, Ctrl + rueda, pellizcar) y arrastrar para moverse. `zip.js`: el .zip de "Descargar todas" (sin dependencias). `files.js`: elegir, arrastrar, pegar y guardar.
+- `viewer.js`: comparar original y resultado con una línea, zoom (botones, doble clic, Ctrl + rueda, pellizcar) y arrastrar para moverse. `zip.js`: el .zip de "Descargar todas" (sin dependencias). Elegir, arrastrar, pegar y guardar está en `src/tools/files.js`.
 - `pixels.js` y `encoders.js` (para los trabajadores): reducir con buena calidad, transparencia y los codificadores de jSquash.
+
+### Transcribir audio
+
+También todo en el navegador: el audio no se sube a ningún sitio y no gasta nada de ningún servicio de pago.
+
+- Modelo: Whisper de OpenAI (licencia MIT), en ONNX de [onnx-community](https://huggingface.co/onnx-community), con [Transformers.js](https://github.com/huggingface/transformers.js) (licencia Apache 2.0) y ONNX Runtime Web. Se elige entre dos:
+  - **Rápido** (`whisper-base`): 145 MB con tarjeta gráfica, 80 MB con el procesador.
+  - **Preciso** (`whisper-small`): 302 MB con tarjeta gráfica, 252 MB con el procesador. Se equivoca menos con ruido, acentos e idiomas menos hablados (como el catalán).
+- Cada modelo se descarga de Hugging Face la primera vez y se guarda en el navegador (Cache API, `transformers-cache`). La página dice cuáles están guardados y cuánto ocupan, y tiene un botón para borrarlos. Se fija la revisión (commit) de cada repositorio, y los tamaños están en `src/tools/transcribir/models.js`. Transformers.js también pide 1 byte de algunos archivos de `main` para calcular el progreso; los archivos de verdad se bajan de la revisión fijada.
+- Con tarjeta gráfica (WebGPU) usa los archivos `q4` (en una RTX, unos 40 segundos de audio en 5-7 s con cualquiera de los dos); sin ella, los `q8` con el procesador (en este PC, el rápido tarda menos de la mitad de lo que dura el audio y el preciso algo más de lo que dura). Con WebGPU, los `q8` iban mucho más lentos que los `q4`, y los `fp16` pesaban más y daban el mismo texto. Abrir `/tools/transcribir/?cpu` fuerza el procesador, para probarlo.
+- El `.wasm` de ONNX Runtime sale de esta misma web (`wasmPaths` en `worker.js`), no de un CDN. Un solo hilo: GitHub Pages no permite el aislamiento entre orígenes que hace falta para usar más.
+- En `package.json`, `overrides` cambia `onnxruntime-node` y `sharp` (solo para Node, unos 200 MB) por un paquete pequeño que no se usa: el navegador no los necesita.
+- `src/tools/transcribir/worker.js` hace el trabajo pesado aparte:
+  - Whisper solo oye trozos de 30 segundos, así que el audio se parte en ventanas de 30 s que se solapan 5 s, como hace Transformers.js por dentro, y las une su tokenizador sin repetir palabras. Va enseñando el texto mientras avanza.
+  - Si no se elige idioma, lo detecta antes con un paso del modelo: el idioma más probable de los ~100 que conoce. Transformers.js, sin idioma, transcribe siempre en inglés.
+- `audio.js` abre el audio o el vídeo con el navegador (`OfflineAudioContext` a 16 kHz y un canal). `subtitles.js` hace el TXT, el SRT y el VTT.
+- `src/tools/transcribir/main.js` es la página:
+  - arrastrar, pegar o grabar con el micrófono;
+  - elegir modelo e idioma (se guardan en el navegador);
+  - cola de archivos;
+  - el texto se puede corregir a mano antes de descargarlo;
+  - pulsar una marca de tiempo reproduce ese trozo, y el que suena se resalta;
+  - copiar y descargar en TXT, SRT o VTT.
 
 ### Descargar videos.exe
 

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transcribir audio · Herramientas de Daniel Bernaus</title>
+    <meta name="description" content="Pasa a texto audios y vídeos gratis con inteligencia artificial (Whisper), en tu propio navegador: transcripción con marcas de tiempo y subtítulos SRT y VTT. El audio no sale de tu ordenador." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="tool-head-icon" data-icon="transcribe"></span>
+          <div>
+            <h1 data-t="transcribir.title">Transcribir audio</h1>
+          </div>
+        </div>
+        <p class="tool-lead" data-t="transcribir.lead"></p>
+
+        <section class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.weba,.webm,.mp4,.m4v,.mov,.mkv" multiple hidden />
+          <span class="dropzone-icon" data-icon="upload"></span>
+          <p class="dropzone-title" data-t="transcribir.drop">Arrastra un audio o un vídeo aquí</p>
+          <p class="dropzone-hint" data-t="transcribir.dropHint"></p>
+          <div class="tr-pick">
+            <button class="btn btn--primary" type="button" id="pick"><span class="icon" data-icon="upload"></span><span data-t="transcribir.pick">Elegir archivos</span></button>
+            <button class="btn btn--ghost tr-rec" type="button" id="record"><span class="tr-rec-dot" aria-hidden="true"></span><span class="icon" data-icon="mic"></span><span id="record-label"></span></button>
+          </div>
+          <p class="tr-rec-error" id="record-error" role="alert" hidden></p>
+          <p class="dropzone-over" aria-hidden="true" data-t="transcribir.dropNow"></p>
+        </section>
+
+        <section class="cz-settings" aria-labelledby="tr-settings-title">
+          <h2 class="mini-title mono" id="tr-settings-title" data-t="transcribir.settings">Ajustes</h2>
+          <div class="tr-settings-grid">
+            <div class="cz-group">
+              <p class="cz-label" id="model-label" data-t="transcribir.model">Modelo</p>
+              <div class="tr-models" id="model" role="radiogroup" aria-labelledby="model-label">
+                <button type="button" role="radio" class="tr-model" data-value="fast">
+                  <span class="tr-model-head"><span class="tr-model-name" data-t="transcribir.fast">Rápido</span><span class="tr-model-tag mono">Whisper base</span></span>
+                  <span class="tr-model-desc" data-t="transcribir.fastHelp"></span>
+                  <span class="tr-model-size mono" data-size="fast"></span>
+                </button>
+                <button type="button" role="radio" class="tr-model" data-value="best">
+                  <span class="tr-model-head"><span class="tr-model-name" data-t="transcribir.best">Preciso</span><span class="tr-model-tag mono">Whisper small</span></span>
+                  <span class="tr-model-desc" data-t="transcribir.bestHelp"></span>
+                  <span class="tr-model-size mono" data-size="best"></span>
+                </button>
+              </div>
+              <p class="cz-help tr-stored" id="stored" hidden>
+                <span id="stored-text"></span>
+                <button class="tr-link" type="button" id="forget"><span class="icon" data-icon="trash"></span><span data-t="transcribir.forget">Borrarlos</span></button>
+              </p>
+            </div>
+            <div class="cz-group">
+              <label class="cz-label" for="language" data-t="transcribir.language">Idioma del audio</label>
+              <div class="tr-select">
+                <select id="language"></select>
+                <span class="icon" data-icon="arrowDown" aria-hidden="true"></span>
+              </div>
+              <p class="cz-help" data-t="transcribir.languageHelp"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="model-status" id="model-status" role="status" aria-live="polite">
+          <div class="model-line">
+            <span class="model-dot" aria-hidden="true"></span>
+            <p id="model-text"></p>
+            <span class="backend-chip mono" id="backend" hidden></span>
+            <button class="btn btn--ghost btn--sm" type="button" id="retry" hidden><span data-t="transcribir.retry">Reintentar</span></button>
+          </div>
+          <div class="bar" id="model-bar" hidden><span></span></div>
+          <p class="model-slow" id="model-slow" data-t="transcribir.slow" hidden></p>
+        </div>
+
+        <div class="results-head" id="results-head" hidden>
+          <button class="btn btn--ghost btn--sm" type="button" id="clear"><span data-t="transcribir.clear">Quitar todos</span><span class="icon" data-icon="close"></span></button>
+        </div>
+        <ul class="tr-results" id="results"></ul>
+
+        <div class="tool-foot">
+          <p class="tool-small"><span class="icon" data-icon="shield"></span><span data-t="transcribir.privacy"></span></p>
+          <p class="tool-credits" id="credits"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/transcribir/main.js"></script>
+  </body>
+</html>

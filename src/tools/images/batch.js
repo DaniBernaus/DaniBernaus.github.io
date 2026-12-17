@@ -29,7 +29,7 @@ import { t, formatBytes, formatNumber } from '../i18n.js';
 import { icon } from '../../icons.js';
 import { createViewer } from './viewer.js';
 import { makeZip, uniqueNames } from './zip.js';
-import { save, bindDrop } from './files.js';
+import { save, bindDrop } from '../files.js';
 
 const POOL = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 const THUMB = 96;

@@ -18,13 +18,14 @@ export default defineConfig({
         fondo: page('./tools/fondo/index.html'),
         comprimir: page('./tools/comprimir/index.html'),
         convertir: page('./tools/convertir/index.html'),
+        transcribir: page('./tools/transcribir/index.html'),
         descarga: page('./tools/descarga/index.html'),
       },
     },
   },
-  // Los trabajadores de /tools/fondo/, /tools/comprimir/ y /tools/convertir/ cargan lo pesado por partes (import()).
+  // Los trabajadores de /tools/fondo/, /tools/comprimir/, /tools/convertir/ y /tools/transcribir/ cargan lo pesado por partes (import()).
   worker: { format: 'es' },
-  // ONNX Runtime (/tools/fondo/) y los codificadores de jSquash (/tools/comprimir/ y /tools/convertir/)
+  // ONNX Runtime (/tools/fondo/ y, por Transformers.js, /tools/transcribir/) y los codificadores de jSquash (/tools/comprimir/ y /tools/convertir/)
   // buscan sus .wasm junto a su propio archivo: no hay que juntarlos.
-  optimizeDeps: { exclude: ['onnxruntime-web', '@jsquash/jpeg', '@jsquash/webp', '@jsquash/avif', '@jsquash/oxipng'] },
+  optimizeDeps: { exclude: ['onnxruntime-web', '@huggingface/transformers', '@jsquash/jpeg', '@jsquash/webp', '@jsquash/avif', '@jsquash/oxipng'] },
 });
