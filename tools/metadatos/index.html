@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor de metadatos · Herramientas de Daniel Bernaus</title>
+    <meta name="description" content="Mira, cambia o borra gratis los metadatos de tus fotos, música, vídeos y PDF en tu propio navegador: EXIF y ubicación GPS, etiquetas y carátula de MP3, autor y título de PDF... Sin subir nada a ningún sitio." />
+    <meta name="author" content="Daniel Bernaus Solé" />
+    <meta name="theme-color" content="#06080d" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="tools-page">
+    <a class="skip-link" href="#main" data-t="shell.skip">Saltar al contenido</a>
+    <div class="backdrop" aria-hidden="true">
+      <span class="blob blob--a"></span>
+      <span class="blob blob--b"></span>
+    </div>
+    <header class="site-header tools-header" id="tools-header"></header>
+
+    <main id="main" class="tools-main">
+      <div class="container">
+        <div class="tool-head">
+          <span class="tool-head-icon" data-icon="tag"></span>
+          <div>
+            <h1 data-t="metadatos.title">Editor de metadatos</h1>
+          </div>
+        </div>
+        <p class="tool-lead" data-t="metadatos.lead"></p>
+
+        <section class="dropzone" id="dropzone">
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,audio/*,video/mp4,video/quicktime,application/pdf,.jpg,.jpeg,.png,.webp,.mp3,.flac,.m4a,.m4b,.mp4,.m4v,.mov,.pdf" multiple hidden />
+          <span class="dropzone-icon" data-icon="upload"></span>
+          <p class="dropzone-title" data-t="metadatos.drop">Arrastra tus archivos aquí</p>
+          <p class="dropzone-hint" data-t="metadatos.dropHint"></p>
+          <button class="btn btn--primary" type="button" id="pick"><span class="icon" data-icon="upload"></span><span data-t="metadatos.pick">Elegir archivos</span></button>
+          <p class="dropzone-over" aria-hidden="true" data-t="metadatos.dropNow"></p>
+        </section>
+
+        <section class="cz-results md-results" id="results" hidden>
+          <div class="cz-summary">
+            <p class="cz-total" id="total" role="status" aria-live="polite"></p>
+            <div class="cz-actions">
+              <button class="btn btn--ghost btn--sm" type="button" id="strip-all"><span class="icon" data-icon="eraser"></span><span id="strip-all-label"></span></button>
+              <button class="btn btn--primary btn--sm" type="button" id="download-all"><span class="icon" data-icon="archive"></span><span id="download-all-label"></span></button>
+              <button class="btn btn--ghost btn--sm" type="button" id="clear"><span data-t="metadatos.clear">Quitar todos</span><span class="icon" data-icon="close"></span></button>
+            </div>
+          </div>
+          <div class="cz-grid md-grid" id="grid">
+            <div class="md-editor" id="editor"></div>
+            <ul class="cz-list" id="list"></ul>
+          </div>
+        </section>
+
+        <div class="tool-foot">
+          <p class="tool-small"><span class="icon" data-icon="shield"></span><span data-t="metadatos.privacy"></span></p>
+          <p class="tool-credits" data-t="metadatos.credits"></p>
+        </div>
+      </div>
+    </main>
+
+    <input type="file" id="cover-input" accept="image/jpeg,image/png" hidden />
+    <footer class="site-footer" id="tools-footer"></footer>
+    <script type="module" src="/src/tools/metadatos/main.js"></script>
+  </body>
+</html>

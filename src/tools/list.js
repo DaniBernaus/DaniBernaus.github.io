@@ -56,6 +56,19 @@ export const TOOLS = [
     tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
   },
   {
+    id: 'metadatos',
+    path: 'tools/metadatos/',
+    icon: 'tag',
+    name: { es: 'Editor de metadatos', ca: 'Editor de metadades', en: 'Metadata editor' },
+    short: { es: 'Metadatos', ca: 'Metadades', en: 'Metadata' },
+    summary: {
+      es: 'Mira, cambia o borra los datos ocultos de fotos, música, vídeos y PDF: ubicación GPS, cámara, autor, etiquetas, carátula... Sin subirlos a ningún sitio.',
+      ca: 'Mira, canvia o esborra les dades ocultes de fotos, música, vídeos i PDF: ubicació GPS, càmera, autor, etiquetes, caràtula... Sense pujar-los enlloc.',
+      en: 'See, change or remove the hidden data in photos, music, videos and PDFs: GPS location, camera, author, tags, cover art... Without uploading them anywhere.',
+    },
+    tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
+  },
+  {
     id: 'descarga',
     path: 'tools/descarga/',
     icon: 'download',

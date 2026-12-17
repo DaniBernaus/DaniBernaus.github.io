@@ -80,13 +80,14 @@ Además de la portada, la web tiene un apartado de herramientas con su propio me
 | `/tools/comprimir/` | Comprimir imágenes (y cambiar su tamaño), en el navegador | `tools/comprimir/index.html`, `src/tools/comprimir/` |
 | `/tools/convertir/` | Convertir imágenes de un formato a otro, en el navegador | `tools/convertir/index.html`, `src/tools/convertir/` |
 | `/tools/transcribir/` | Pasar a texto un audio o un vídeo (con marcas de tiempo y subtítulos), en el navegador | `tools/transcribir/index.html`, `src/tools/transcribir/` |
+| `/tools/metadatos/` | Ver, cambiar y quitar los metadatos de fotos, música, vídeos y PDF, en el navegador | `tools/metadatos/index.html`, `src/tools/metadatos/` |
 | `/tools/descarga/` | Página de descarga de Bájalo ("Descargar videos.exe") | `tools/descarga/index.html`, `src/tools/descarga.js` |
 
 - `src/tools/list.js`: la lista de herramientas (nombre, texto, icono y dirección en los tres idiomas). La usan el menú de `/tools/` y la sección "Herramientas" de la portada.
 - `src/tools/texts.js`: los textos de las páginas de herramientas, en `es`, `ca` y `en`. El idioma elegido se comparte con la portada.
 - `src/tools/shell.js`: la cabecera (con el mini menú y el idioma) y el pie de todas las páginas de herramientas.
 - `src/tools/tools.css`: el diseño de esas páginas (usa los colores y piezas de `src/style.css`).
-- `src/tools/files.js`: elegir, arrastrar, pegar y guardar archivos (lo usan Comprimir, Convertir y Transcribir).
+- `src/tools/files.js`: elegir, arrastrar, pegar y guardar archivos (lo usan Comprimir, Convertir, Transcribir y Metadatos).
 
 **Añadir una herramienta:** crea `tools/<id>/index.html` (copia uno de los que hay) y su JS en `src/tools/`, añádela a `src/tools/list.js` y a `build.rolldownOptions.input` de `vite.config.js`, y pon sus textos en `src/tools/texts.js`. `npm run check` avisa si falta algo de esto.
 
@@ -146,6 +147,25 @@ También todo en el navegador: el audio no se sube a ningún sitio y no gasta na
   - el texto se puede corregir a mano antes de descargarlo;
   - pulsar una marca de tiempo reproduce ese trozo, y el que suena se resalta;
   - copiar y descargar en TXT, SRT o VTT.
+
+### Editor de metadatos
+
+También todo en el navegador, sin subir nada y sin librerías: cada formato tiene su lector y su escritor en `src/tools/metadatos/`.
+
+- Qué lee y escribe:
+  - Fotos JPG, PNG y WebP: EXIF (con la ubicación GPS y la miniatura), XMP, IPTC (el bloque de Photoshop), comentarios de JPG, textos de PNG (`tEXt`, `zTXt`, `iTXt`, `tIME`) y lo que algunos móviles ponen detrás de la imagen. `exif.js` cambia el EXIF en su sitio, así que se conserva lo que no entiende (como la MakerNote de la cámara).
+  - Música MP3 (ID3v2.2 a 2.4, ID3v1 y APEv2), FLAC (comentarios Vorbis e imágenes) y M4A (etiquetas de iTunes), con la carátula.
+  - Vídeos MP4 y MOV: etiquetas de iTunes, claves de QuickTime (las de los iPhone), cajas de `udta` (`©nam`, `©xyz`, `loci` de 3GPP...), el XMP de Adobe y las fechas de `mvhd`, `tkhd` y `mdhd`.
+  - PDF: el diccionario `/Info` y el XMP del documento. Los cifrados solo se miran.
+  - HEIC y AVIF no (sale un mensaje que lo explica).
+- Nunca se vuelve a codificar nada: la imagen, el sonido, el vídeo y las páginas se copian byte a byte. En MP4 y MOV, si cambia el tamaño de algo que va delante de los datos, se corrigen las posiciones (`stco`/`co64`, y `tfhd`/`tfra` en los vídeos por fragmentos).
+- Cada dato se cambia donde está, y sus copias se mantienen iguales (EXIF, XMP e IPTC en las fotos; `/Info` y XMP en los PDF; etiquetas de iTunes, claves de QuickTime y `udta` en los vídeos). En la tabla "Todos los datos", las filas que van con un campo del formulario lo dicen; las demás se pueden quitar una a una.
+- "Quitar todos los datos" deja en las fotos solo la orientación y el perfil de color (para que se vean igual) y en los PDF la marca de PDF/A (`pdfaid`).
+- PDF: los cambios se añaden al final (actualización incremental) y los datos antiguos se tapan en su sitio, también los de versiones anteriores del archivo y los que iban dentro de un bloque comprimido (`ObjStm`: sus demás objetos se copian sueltos). Si el PDF tiene firma digital no se tapa nada, para no romperla, y la página lo avisa.
+- Antes de dar un archivo, se vuelve a leer (y las fotos, a abrir con el navegador) para comprobar que ha quedado bien.
+- `formats.js` reconoce el formato por sus primeros bytes y elige el lector. `main.js` es la página: la lista, el formulario, el aviso de ubicación (con enlace a OpenStreetMap), la tabla con todos los datos y las descargas, una a una o en .zip (con `src/tools/images/zip.js`, que también da el CRC32 de los PNG).
+- En desarrollo (`npm run dev`), `window.__metadatos.process(archivo, cambios)` lee y escribe sin pasar por la página, para probar. No va en la web publicada.
+- Probado con archivos hechos con Pillow, mutagen, ffmpeg (PyAV) y pikepdf, comprobando lo que sale con esas mismas librerías, qpdf y pypdf: píxeles, sonido y paquetes de vídeo idénticos, etiquetas legibles y los datos viejos fuera del archivo.
 
 ### Descargar videos.exe
 

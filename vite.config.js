@@ -19,6 +19,7 @@ export default defineConfig({
         comprimir: page('./tools/comprimir/index.html'),
         convertir: page('./tools/convertir/index.html'),
         transcribir: page('./tools/transcribir/index.html'),
+        metadatos: page('./tools/metadatos/index.html'),
         descarga: page('./tools/descarga/index.html'),
       },
     },
