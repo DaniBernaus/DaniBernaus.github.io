@@ -17,6 +17,19 @@ export const TOOLS = [
     tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
   },
   {
+    id: 'comprimir',
+    path: 'tools/comprimir/',
+    icon: 'compress',
+    name: { es: 'Comprimir imágenes', ca: 'Comprimir imatges', en: 'Image compressor' },
+    short: { es: 'Comprimir', ca: 'Comprimir', en: 'Compress' },
+    summary: {
+      es: 'Reduce el peso de tus fotos en JPG, WebP, AVIF o PNG, y cambia su tamaño si quieres. Muchas a la vez y sin subirlas a ningún sitio.',
+      ca: 'Redueix el pes de les teves fotos en JPG, WebP, AVIF o PNG, i canvia’n la mida si vols. Moltes alhora i sense pujar-les enlloc.',
+      en: 'Shrink your photos as JPG, WebP, AVIF or PNG, and resize them if you like. Many at once, without uploading them anywhere.',
+    },
+    tag: { es: 'En el navegador', ca: 'Al navegador', en: 'In your browser' },
+  },
+  {
     id: 'descarga',
     path: 'tools/descarga/',
     icon: 'download',

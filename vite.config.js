@@ -16,12 +16,14 @@ export default defineConfig({
         main: page('./index.html'),
         tools: page('./tools/index.html'),
         fondo: page('./tools/fondo/index.html'),
+        comprimir: page('./tools/comprimir/index.html'),
         descarga: page('./tools/descarga/index.html'),
       },
     },
   },
-  // El trabajador de /tools/fondo/ carga ONNX Runtime por partes (import()).
+  // Los trabajadores de /tools/fondo/ y /tools/comprimir/ cargan lo pesado por partes (import()).
   worker: { format: 'es' },
-  // ONNX Runtime busca sus .wasm junto a su propio archivo: no hay que juntarlo.
-  optimizeDeps: { exclude: ['onnxruntime-web'] },
+  // ONNX Runtime (/tools/fondo/) y los codificadores de jSquash (/tools/comprimir/)
+  // buscan sus .wasm junto a su propio archivo: no hay que juntarlos.
+  optimizeDeps: { exclude: ['onnxruntime-web', '@jsquash/jpeg', '@jsquash/webp', '@jsquash/avif', '@jsquash/oxipng'] },
 });

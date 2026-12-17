@@ -60,6 +60,7 @@ Además de la portada, la web tiene un apartado de herramientas con su propio me
 | --- | --- | --- |
 | `/tools/` | Lista de todas las herramientas | `tools/index.html`, `src/tools/hub.js` |
 | `/tools/fondo/` | Quitar el fondo de una foto, en el navegador | `tools/fondo/index.html`, `src/tools/fondo/` |
+| `/tools/comprimir/` | Comprimir imágenes (y cambiar su tamaño), en el navegador | `tools/comprimir/index.html`, `src/tools/comprimir/` |
 | `/tools/descarga/` | Página de descarga de Bájalo ("Descargar videos.exe") | `tools/descarga/index.html`, `src/tools/descarga.js` |
 
 - `src/tools/list.js`: la lista de herramientas (nombre, texto, icono y dirección en los tres idiomas). La usan el menú de `/tools/` y la sección "Herramientas" de la portada.
@@ -76,6 +77,16 @@ Todo pasa en el navegador: las fotos no se suben a ningún sitio.
 - Modelo: IS-Net general-use (DIS, licencia Apache 2.0), en formato ONNX, el mismo que usa rembg. Se descarga de Hugging Face la primera vez (88 MB en media precisión o 179 MB completo), se comprueba su huella SHA-256 y se guarda en el navegador (Cache API) para las siguientes veces. Direcciones, tamaños y huellas en `src/tools/fondo/model.js`.
 - Motor: ONNX Runtime Web (licencia MIT). Con tarjeta gráfica (WebGPU) tarda unas décimas de segundo por foto; sin ella, con el procesador, unos 10 segundos. Abrir `/tools/fondo/?cpu` fuerza el procesador, para probarlo.
 - `src/tools/fondo/worker.js` hace el trabajo pesado aparte (no se congela la página); `src/tools/fondo/main.js` es la página (arrastrar, pegar, comparar antes/después, fondo transparente, blanco o de color y descargar el PNG a tamaño original).
+
+### Comprimir imágenes
+
+También todo en el navegador, sin subir nada.
+
+- Codificadores de [Squoosh](https://github.com/GoogleChromeLabs/squoosh) en WebAssembly, vía [jSquash](https://github.com/jamsinclair/jSquash) (licencia Apache 2.0): MozJPEG (JPG), libwebp (WebP), libavif (AVIF) y Oxipng (PNG sin pérdida). Cada uno se descarga solo la primera vez que se usa (AVIF, unos 3,5 MB; los demás, menos de 400 KB).
+- Ajustes para todas las imágenes: formato (mantener, JPG, WebP, AVIF o PNG), calidad (1-100; AVIF usa una escala equivalente) y tamaño máximo del lado más largo. Se guardan en el navegador.
+- `src/tools/comprimir/worker.js`: abre la imagen, la reduce si hace falta y la codifica. `main.js` usa hasta 3 a la vez y, si cambian los ajustes, para los que iban con los de antes.
+- Si al mantener el formato la comprimida pesa más que el original (y no se ha cambiado el tamaño), se queda el original.
+- `viewer.js`: comparar original y comprimida con una línea, zoom (botones, doble clic, Ctrl + rueda, pellizcar) y arrastrar para moverse. `zip.js`: el .zip de "Descargar todas" (sin dependencias).
 
 ### Descargar videos.exe
 

@@ -17,6 +17,8 @@ export function startShell({ root, current, meta }) {
   const footer = document.getElementById('tools-footer');
 
   const draw = () => {
+    // Al redibujar la cabecera, el foco vuelve al mismo botón de idioma (si estaba en uno).
+    const focusedLang = header.contains(document.activeElement) ? document.activeElement.dataset.lang : null;
     const links = [{ id: 'hub', href: `${root}tools/`, icon: 'tools', label: t('shell.tools') }]
       .concat(TOOLS.map((tool) => ({ id: tool.id, href: root + tool.path, icon: tool.icon, label: pick(tool.short), title: pick(tool.name) })));
     header.innerHTML = `
@@ -45,6 +47,7 @@ export function startShell({ root, current, meta }) {
         if (btn.dataset.lang !== getLanguage()) setLanguage(btn.dataset.lang, meta);
       });
     });
+    if (focusedLang) header.querySelector(`[data-lang="${focusedLang}"]`)?.focus();
   };
 
   onLanguage(() => {
