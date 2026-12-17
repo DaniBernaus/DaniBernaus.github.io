@@ -64,7 +64,7 @@ PROJECTS.forEach((p) => {
     if (!fs.existsSync(path.join(root, 'public', img.src))) fail(`${p.id}: no existe public/${img.src}`);
   });
   p.links.forEach((l) => {
-    if (!['play', 'live', 'code', 'demo', 'download'].includes(l.kind)) fail(`${p.id}: tipo de enlace desconocido "${l.kind}"`);
+    if (!['play', 'live', 'demo', 'download'].includes(l.kind)) fail(`${p.id}: tipo de enlace desconocido "${l.kind}"`);
     if (l.kind === 'download') {
       // Lo trae npm run fetch:bajalo (no va en el repositorio). Al publicar tiene que estar.
       if (!l.file) fail(`${p.id}: la descarga necesita "file" (el nombre con el que se guarda)`);

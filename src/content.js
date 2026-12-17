@@ -61,7 +61,6 @@ export const UI = {
     'projects.featured': 'Proyecto destacado',
     'projects.live': 'Ver la web',
     'projects.play': 'Jugar ahora',
-    'projects.code': 'Ver el código',
     'projects.demo': 'Probar la demo',
     'projects.download': 'Descargar para Windows',
     'projects.gallery': 'Capturas de la aplicación',
@@ -131,7 +130,6 @@ export const UI = {
     'projects.featured': 'Projecte destacat',
     'projects.live': 'Veure la web',
     'projects.play': 'Juga ara',
-    'projects.code': 'Veure el codi',
     'projects.demo': 'Provar la demo',
     'projects.download': 'Descarregar per a Windows',
     'projects.gallery': "Captures de l'aplicació",
@@ -201,7 +199,6 @@ export const UI = {
     'projects.featured': 'Featured project',
     'projects.live': 'Visit website',
     'projects.play': 'Play now',
-    'projects.code': 'View code',
     'projects.demo': 'Try the demo',
     'projects.download': 'Download for Windows',
     'projects.gallery': 'App screenshots',
@@ -534,7 +531,6 @@ export const PROJECTS = [
     tags: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Blade', 'JavaScript', 'CSS', 'HeidiSQL', 'Git'],
     links: [
       { kind: 'demo', url: 'demos/villar/index.html' },
-      { kind: 'code', url: 'https://github.com/mlopezdaw2n25/VillarPracticas' },
     ],
   },
   {
@@ -622,7 +618,7 @@ export const PROJECTS = [
       { src: 'img/projects/fct-usuaris.webp', caption: { es: 'Usuarios y roles', ca: 'Usuaris i rols', en: 'Users and roles' } },
     ],
     tags: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Blade', 'Tailwind CSS', 'Eloquent', 'Git'],
-    links: [{ kind: 'code', url: 'https://github.com/DaniBernaus/gestioPractiques' }],
+    links: [],
   },
   {
     id: 'bajalo',
@@ -706,10 +702,9 @@ export const PROJECTS = [
     ],
     tags: ['Node.js', 'JavaScript', 'yt-dlp', 'FFmpeg', 'Server-Sent Events', 'esbuild', 'GitHub Actions', 'HTML', 'CSS', 'Git'],
     links: [
-      // El .exe no está en el repositorio: lo trae del último Release de Runi4/bajalo
-      // scripts/fetch-bajalo.js al publicar (y al hacer npm run fetch:bajalo).
+      // El .exe no está en Git: scripts/fetch-bajalo.js lo trae del Release bajalo-v<versión>
+      // de este repositorio al publicar (y al hacer npm run fetch:bajalo).
       { kind: 'download', url: 'tools/descarga/Descargar%20videos.exe', file: 'Descargar videos.exe' },
-      { kind: 'code', url: 'https://github.com/Runi4/bajalo' },
     ],
   },
   {

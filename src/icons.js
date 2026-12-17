@@ -20,7 +20,6 @@ const ICONS = {
   external: stroke('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>'),
   play: stroke('<path d="M7 4.5v15l12-7.5z"/>'),
   download: stroke('<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>'),
-  code: stroke('<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>'),
   send: stroke('<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>'),
   close: stroke('<path d="M6 6l12 12M18 6 6 18"/>'),
   chevronLeft: stroke('<path d="m15 5-7 7 7 7"/>'),

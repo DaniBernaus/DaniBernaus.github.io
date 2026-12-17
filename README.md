@@ -47,10 +47,12 @@ Avisa si a un idioma le falta un texto, si una imagen no existe o si un enlace n
 `public/demos/villar/` es una copia de la demo estática de la app de reservas (sin servidor: datos de ejemplo en el navegador). Se abre con el botón "Probar la demo" del proyecto. Respecto al original, en la copia:
 
 - los correos de ejemplo usan `@example.com`;
-- los enlaces "Ver código" apuntan al repositorio real;
+- no hay enlaces al código (el portafolio solo enseña el resultado), y el aviso del inicio de sesión dice que se puede entrar con cualquier correo y cualquier contraseña;
 - la franja de arriba tiene "Volver al portafolio".
 
 Si cambias la demo original, vuelve a copiarla aquí y repite esos tres cambios.
+
+Los proyectos no tienen botón "Ver el código": el portafolio solo enseña el resultado (jugar, la web, la demo o la descarga).
 
 ## Herramientas (`/tools/`)
 
@@ -132,7 +134,9 @@ También todo en el navegador: el audio no se sube a ningún sitio y no gasta na
 
 ### Descargar videos.exe
 
-El `.exe` no se guarda en este repositorio: lo hace el repositorio [Runi4/bajalo](https://github.com/Runi4/bajalo) y se publica en sus Releases. `npm run fetch:bajalo` baja el del último Release, comprueba su SHA-256 y lo deja en `public/tools/descarga/` junto con `bajalo.json` (versión, tamaño y huella, que enseña la página). La publicación automática lo hace sola; en local hace falta ejecutarlo una vez para que el botón de descarga funcione con `npm run dev`.
+El `.exe` no se guarda en Git. Lo monta el repositorio de Bájalo (`Runi4/bajalo`, privado) en sus propios Releases, y una copia va en el Release `bajalo-v<versión>` de este repositorio, que es público. `npm run fetch:bajalo` baja el de ese Release (la versión es `VERSION` en `scripts/fetch-bajalo.js`), comprueba su SHA-256 y lo deja en `public/tools/descarga/` junto con `bajalo.json` (versión, tamaño y huella, que enseña la página). La publicación automática lo hace sola; en local hace falta ejecutarlo una vez para que el botón de descarga funcione con `npm run dev`.
+
+Con una versión nueva de Bájalo: crear aquí un Release `bajalo-v<versión>` con `Descargar.videos.exe` y `Descargar.videos.exe.sha256` (los mismos de su Release en Runi4/bajalo), cambiar `VERSION` y publicar.
 
 ## Publicar
 

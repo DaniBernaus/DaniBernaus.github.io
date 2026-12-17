@@ -174,7 +174,6 @@
 }
 .get-main { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
 .get-meta { display: grid; gap: 2px; font-size: 0.9rem; }
-.get-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .get-hash { font-size: 0.78rem; color: var(--dim); overflow-wrap: anywhere; }
 .get-hash code { color: var(--muted); }
 .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }

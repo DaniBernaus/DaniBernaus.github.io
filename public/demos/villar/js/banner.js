@@ -10,7 +10,6 @@
 (function () {
   "use strict";
 
-  var REPO_URL = "https://github.com/mlopezdaw2n25/VillarPracticas";
   // Portafolio: la demo vive en <portafolio>/demos/villar/, y este script en js/.
   var script = document.currentScript;
   var PORTFOLIO_URL = script ? new URL("../../../#project-villar", script.src).href : "../../../";
@@ -24,8 +23,6 @@
       '<span class="demo-emoji">🔧</span>' +
       '<strong>Demo estática sin backend</strong>' +
       '<span>&mdash; datos ficticios en memoria, no se guardan de verdad.</span>' +
-      '<span class="demo-sep">&middot;</span>' +
-      '<a href="' + REPO_URL + '" target="_blank" rel="noopener noreferrer">Ver código completo en GitHub</a>' +
       '<span class="demo-sep">&middot;</span>' +
       '<a href="' + PORTFOLIO_URL + '">Volver al portafolio</a>' +
       '<span class="demo-sep">&middot;</span>' +

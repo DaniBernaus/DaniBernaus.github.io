@@ -107,7 +107,6 @@ function linkButton(link, t) {
   const map = {
     play: { icon: 'play', label: t('projects.play'), cls: 'btn--primary' },
     live: { icon: 'external', label: t('projects.live'), cls: 'btn--ghost' },
-    code: { icon: 'code', label: t('projects.code'), cls: 'btn--ghost' },
     demo: { icon: 'play', label: t('projects.demo'), cls: 'btn--primary' },
     download: { icon: 'download', label: t('projects.download'), cls: 'btn--primary' },
   };
@@ -163,7 +162,7 @@ function renderProjects(lang, t) {
             <p class="project-meta mono">${esc(meta)}</p>
             <p class="project-summary">${esc(pick(p.summary, lang))}</p>
             <ul class="tags">${p.tags.map((tag) => `<li>${esc(pick(tag, lang))}</li>`).join('')}</ul>
-            <div class="project-links">${p.links.map((l) => linkButton(l, t)).join('')}</div>
+            ${p.links.length ? `<div class="project-links">${p.links.map((l) => linkButton(l, t)).join('')}</div>` : ''}
           </div>
         </div>
         ${groups}
